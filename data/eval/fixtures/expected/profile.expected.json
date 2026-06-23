@@ -1,0 +1,20 @@
+{
+  "name": "Alex Rivera",
+  "experience_roles": [
+    {
+      "title": "Senior Machine Learning Engineer",
+      "employer": "Meridian Labs",
+      "dates": "Jan 2021 - Present"
+    },
+    {
+      "title": "Machine Learning Engineer",
+      "employer": "Northwind Analytics",
+      "dates": "Jun 2019 - Dec 2020"
+    },
+    {
+      "title": "Data Analyst",
+      "employer": "Blue Harbor Insights",
+      "dates": "Jul 2018 - May 2019"
+    }
+  ]
+}
