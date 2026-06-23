@@ -1,0 +1,119 @@
+{
+  "header": {
+    "full_name": "Alex Rivera",
+    "email": "alex.rivera@example.com",
+    "linkedin_url": null,
+    "github_url": "https://github.com/alexrivera",
+    "portfolio_url": null,
+    "publications_url": null
+  },
+  "experience": [
+    {
+      "title": "Senior Machine Learning Engineer",
+      "company": "Meridian Labs",
+      "location": "Atlanta, Georgia",
+      "dates": "Jan 2021 - Present",
+      "bullets": [
+        "Lead source-backed platform delivery with 32% reduction in processing time.",
+        "Built deterministic AI workflows for enterprise applications."
+      ],
+      "evidence_sources": []
+    },
+    {
+      "title": "Research Assistant",
+      "company": "Georgia State University",
+      "location": "Atlanta, Georgia",
+      "dates": "Aug 2018 - May 2019",
+      "bullets": [
+        "Built retrieval pipelines for research corpora.",
+        "Implemented evidence-grounded annotation tooling.",
+        "Improved throughput by 22%."
+      ],
+      "evidence_sources": []
+    }
+  ],
+  "projects": [
+    {
+      "name": "Claims Triage Copilot",
+      "tech_stack": ["Python", "FastAPI", "LangChain"],
+      "github_url": "https://github.com/example/claims-triage-copilot",
+      "relevance_score": 92.0,
+      "bullets": [
+        "Built healthcare triage agents with evidence-backed retrieval.",
+        "Improved claim routing precision by 18%."
+      ],
+      "evidence_sources": []
+    },
+    {
+      "name": "Contract Intelligence Assistant",
+      "tech_stack": ["Python", "FastAPI", "LangChain"],
+      "github_url": "https://github.com/example/contract-intelligence-assistant",
+      "relevance_score": 89.0,
+      "bullets": [
+        "Built contract analysis assistants for enterprise legal workflows.",
+        "Reduced review cycle time by 27%."
+      ],
+      "evidence_sources": []
+    },
+    {
+      "name": "Incident Narrative Analyzer",
+      "tech_stack": ["Python", "FastAPI", "ElasticSearch"],
+      "github_url": "https://github.com/example/incident-narrative-analyzer",
+      "relevance_score": 84.0,
+      "bullets": [
+        "Built explainable incident summary pipelines.",
+        "Improved retrieval relevance for incident analysis."
+      ],
+      "evidence_sources": []
+    },
+    {
+      "name": "Interview Prep Knowledge Graph",
+      "tech_stack": ["Python", "FastAPI", "Neo4j"],
+      "github_url": "https://github.com/example/interview-prep-kg",
+      "relevance_score": 82.0,
+      "bullets": [
+        "Built knowledge graph APIs for interview preparation workflows.",
+        "Reduced query latency by 35%."
+      ],
+      "evidence_sources": []
+    }
+  ],
+  "skills": {
+    "categories": {
+      "Agentic AI & LLM Orchestration": ["RAG", "LangChain"],
+      "ML & Deep Learning": ["Machine Learning"],
+      "Cloud & Deployment": ["Docker"],
+      "Data Engineering & Databases": ["SQL"],
+      "MLOps & Observability": ["Monitoring"],
+      "Programming & Tools": ["Python", "FastAPI"]
+    },
+    "evidence_support": {}
+  },
+  "education": [
+    {
+      "institution": "Georgia State University",
+      "location": "Atlanta, Georgia",
+      "degree": "Bachelor of Science in Computer Science",
+      "dates": "2014 - 2018",
+      "evidence_sources": []
+    }
+  ],
+  "ats_report": {
+    "required_keyword_coverage_percent": 90.0,
+    "preferred_keyword_coverage_percent": 80.0,
+    "supported_required_keywords": ["Python", "RAG", "FastAPI"],
+    "missing_supported_required_keywords": [],
+    "unsupported_required_keywords": [],
+    "matched_locations": {},
+    "warnings": []
+  },
+  "validation_result": {
+    "is_valid": true,
+    "checks": [],
+    "warnings": []
+  },
+  "source_trace": [],
+  "fit_report_id": "fit-123",
+  "chat_id": "chat-123",
+  "generated_at": "2026-06-23T00:00:00Z"
+}

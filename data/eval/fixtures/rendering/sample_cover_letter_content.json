@@ -1,0 +1,28 @@
+{
+  "date": "2026-06-23",
+  "recipient": {
+    "hiring_manager_name": "Hiring Manager",
+    "company_name": "Pond & Company",
+    "company_address": null,
+    "role_title": "AI Engineer"
+  },
+  "opening_paragraph": "I am applying for the AI Engineer role at Pond & Company.",
+  "project_alignment_paragraph": "I delivered measurable outcomes in Claims Triage Copilot and Contract Intelligence Assistant.",
+  "experience_alignment_paragraph": "My experience includes 32% and 22% improvements in source-backed delivery work.",
+  "closing_paragraph": "I welcome the opportunity to discuss next steps in an interview.",
+  "selected_project_names": [
+    "Claims Triage Copilot",
+    "Contract Intelligence Assistant",
+    "Incident Narrative Analyzer",
+    "Interview Prep Knowledge Graph"
+  ],
+  "evidence_sources": [],
+  "validation_result": {
+    "is_valid": true,
+    "checks": []
+  },
+  "fit_report_id": "fit-123",
+  "resume_content_id": "resume-123",
+  "chat_id": "chat-123",
+  "generated_at": "2026-06-23T00:00:00Z"
+}
