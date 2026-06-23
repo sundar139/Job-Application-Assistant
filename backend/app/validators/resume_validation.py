@@ -2,15 +2,35 @@ import json
 from pathlib import Path
 
 from app.core.paths import get_backend_root
+from app.models.experience import ExperienceRoleExtraction
+from app.models.profile import ProfileExtraction
+from app.models.project import ProjectExtraction
 from app.models.resume import (
     AtsKeywordCoverageReport,
     ResumeContent,
     ResumeValidationResult,
 )
+from app.services.resume.resume_validator import validate_resume_content as validate_against_sources
 
 
 def validate_resume_content(content: ResumeContent) -> ResumeContent:
     return ResumeContent.model_validate(content.model_dump())
+
+
+def validate_resume_content_against_sources(
+    content: ResumeContent,
+    *,
+    profile: ProfileExtraction,
+    projects: list[ProjectExtraction],
+    experience: list[ExperienceRoleExtraction],
+) -> ResumeValidationResult:
+    validated = ResumeContent.model_validate(content.model_dump())
+    return validate_against_sources(
+        validated,
+        profile=profile,
+        projects=projects,
+        experience=experience,
+    )
 
 
 def get_resume_schema_dir() -> Path:
