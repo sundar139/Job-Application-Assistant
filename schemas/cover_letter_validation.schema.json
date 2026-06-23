@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "CoverLetterValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning|deferred_until_rendering)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "CoverLetterValidationCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "is_valid": {
+      "title": "Is Valid",
+      "type": "boolean"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CoverLetterValidationCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "is_valid"
+  ],
+  "title": "CoverLetterValidationResult",
+  "type": "object"
+}

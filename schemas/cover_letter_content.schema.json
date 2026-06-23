@@ -1,0 +1,262 @@
+{
+  "$defs": {
+    "CoverLetterRecipient": {
+      "additionalProperties": false,
+      "properties": {
+        "hiring_manager_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hiring Manager Name"
+        },
+        "company_name": {
+          "minLength": 1,
+          "title": "Company Name",
+          "type": "string"
+        },
+        "company_address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company Address"
+        },
+        "role_title": {
+          "minLength": 1,
+          "title": "Role Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "company_name",
+        "role_title"
+      ],
+      "title": "CoverLetterRecipient",
+      "type": "object"
+    },
+    "CoverLetterValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning|deferred_until_rendering)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "CoverLetterValidationCheck",
+      "type": "object"
+    },
+    "CoverLetterValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "is_valid": {
+          "title": "Is Valid",
+          "type": "boolean"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CoverLetterValidationCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "is_valid"
+      ],
+      "title": "CoverLetterValidationResult",
+      "type": "object"
+    },
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "minLength": 1,
+      "title": "Date",
+      "type": "string"
+    },
+    "recipient": {
+      "$ref": "#/$defs/CoverLetterRecipient"
+    },
+    "opening_paragraph": {
+      "minLength": 1,
+      "title": "Opening Paragraph",
+      "type": "string"
+    },
+    "project_alignment_paragraph": {
+      "minLength": 1,
+      "title": "Project Alignment Paragraph",
+      "type": "string"
+    },
+    "experience_alignment_paragraph": {
+      "minLength": 1,
+      "title": "Experience Alignment Paragraph",
+      "type": "string"
+    },
+    "closing_paragraph": {
+      "minLength": 1,
+      "title": "Closing Paragraph",
+      "type": "string"
+    },
+    "selected_project_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected Project Names",
+      "type": "array"
+    },
+    "evidence_sources": {
+      "items": {
+        "$ref": "#/$defs/ResumeEvidenceSource"
+      },
+      "title": "Evidence Sources",
+      "type": "array"
+    },
+    "validation_result": {
+      "$ref": "#/$defs/CoverLetterValidationResult"
+    },
+    "fit_report_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fit Report Id"
+    },
+    "resume_content_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resume Content Id"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated At"
+    }
+  },
+  "required": [
+    "date",
+    "recipient",
+    "opening_paragraph",
+    "project_alignment_paragraph",
+    "experience_alignment_paragraph",
+    "closing_paragraph",
+    "validation_result"
+  ],
+  "title": "CoverLetterContent",
+  "type": "object"
+}
