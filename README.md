@@ -21,6 +21,22 @@ Local-first assistant for managing job application workflows with document inges
 - `GET /api/chats/{chat_id}/fit-analysis`
 - `GET /api/chats/{chat_id}/fit-analysis/{fit_report_id}`
 
+## Resume Generation
+- Deterministic resume generation using structured JD/profile/projects/experience plus fit report input.
+- Strict low-fit gating: score `< 60` or `resume_generation_allowed=false` blocks generation and persistence.
+- Exactly 4 selected projects, each with exactly 2 bullets.
+- Experience bullet rules: `Research Assistant` has 3 bullets; all other roles have 2 bullets.
+- Canonical skills categories are always present and source-supported.
+- ATS coverage report is computed for source-supported required/preferred keywords.
+- Source-grounded validation includes deferred renderer checks for compile and one-page fit.
+
+### Resume API
+- `POST /api/resume/generate`
+- `POST /api/chats/{chat_id}/resume/generate`
+- `GET /api/chats/{chat_id}/resume/latest`
+- `POST /api/resume/validate`
+- `GET /api/chats/{chat_id}/resume/ats`
+
 ## Repository Layout
 - `backend/`: FastAPI backend, SQLite models, services, and tests.
 - `data/eval/fixtures/`: deterministic synthetic fixture corpus.
@@ -57,8 +73,27 @@ cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend
 .\.venv\Scripts\python.exe -m pytest tests\regression
 ```
 
+## Resume Test Commands
+```powershell
+cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend"
+.\.venv\Scripts\python.exe -m pytest tests\regression
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m pytest --cov=app
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m compileall app
+```
+
+## Not Yet Implemented
+- cover letter generation
+- LaTeX rendering
+- PDF generation
+- desktop UI
+- email strategy
+- dashboard features
+
 ## Documentation
 - Structured extraction workflow and endpoint usage: `docs/structured_extraction.md`
 - Fit scoring workflow and endpoint usage: `docs/fit_scoring.md`
+- Resume generation workflow and endpoint usage: `docs/resume_generation.md`
 - Backend environment setup: `docs/backend_setup.md`
 - Regression notes: `docs/regression_log.md`
