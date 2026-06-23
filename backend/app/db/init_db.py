@@ -10,6 +10,7 @@ from app.db.models import (  # noqa: F401
     Message,
     Note,
     Reference,
+    ResumeContentRecord,
     SelectedProject,
     StructuredExtraction,
     ValidationResult,
