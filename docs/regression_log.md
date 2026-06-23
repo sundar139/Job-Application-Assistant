@@ -36,3 +36,16 @@
 	Metric parsing should rely on simple, boundary-safe patterns and be validated against realistic sentence punctuation.
 - Prevention:
 	Add targeted regex coverage for percentage extraction in validation-focused regression tests before merging.
+
+- Mistake:
+	Committed desktop generated artifacts and dependency directories in the initial desktop scaffold commit.
+- Root cause:
+	Used broad staging (`git add apps/desktop`) before updating ignore rules for frontend build and dependency outputs.
+- Fix:
+	Added desktop ignore entries, removed tracked generated files from git, and committed a cleanup patch that preserves source files only.
+- Regression:
+	Validated the tracked file list for `apps/desktop` excludes `node_modules`, `dist`, `dist-electron`, and `.env`.
+- Lesson:
+	Frontend workspaces must have ignore rules in place before first broad staging.
+- Prevention:
+	Use path-targeted staging for source/config files and verify `git diff --cached --name-only` before commit.

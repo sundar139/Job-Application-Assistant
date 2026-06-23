@@ -19,3 +19,11 @@ venv/
 backend/data/
 backend/.coverage
 coverage.xml
+ 
+# Desktop workspace artifacts
+apps/desktop/node_modules/
+apps/desktop/dist/
+apps/desktop/dist-electron/
+apps/desktop/.env
+apps/desktop/playwright-report/
+apps/desktop/test-results/
