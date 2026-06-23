@@ -3,6 +3,7 @@ from app.db.models import (  # noqa: F401
     Application,
     Chat,
     Contact,
+    CoverLetterContentRecord,
     Document,
     FitReport,
     GeneratedArtifact,
