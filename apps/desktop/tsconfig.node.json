@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "target": "ES2022",
+    "strict": true,
+    "outDir": "dist-electron",
+    "types": ["node"]
+  },
+  "include": ["electron/main.ts", "electron/ipc.ts", "vite.config.ts"]
+}
