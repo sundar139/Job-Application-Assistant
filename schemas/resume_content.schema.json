@@ -1,0 +1,591 @@
+{
+  "$defs": {
+    "AtsKeywordCoverageReport": {
+      "additionalProperties": false,
+      "properties": {
+        "required_keyword_coverage_percent": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Required Keyword Coverage Percent",
+          "type": "number"
+        },
+        "preferred_keyword_coverage_percent": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Preferred Keyword Coverage Percent",
+          "type": "number"
+        },
+        "supported_required_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supported Required Keywords",
+          "type": "array"
+        },
+        "missing_supported_required_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Supported Required Keywords",
+          "type": "array"
+        },
+        "unsupported_required_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unsupported Required Keywords",
+          "type": "array"
+        },
+        "matched_locations": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Matched Locations",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "required_keyword_coverage_percent",
+        "preferred_keyword_coverage_percent"
+      ],
+      "title": "AtsKeywordCoverageReport",
+      "type": "object"
+    },
+    "ResumeEducationEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "institution": {
+          "minLength": 1,
+          "title": "Institution",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "degree": {
+          "minLength": 1,
+          "title": "Degree",
+          "type": "string"
+        },
+        "dates": {
+          "minLength": 1,
+          "title": "Dates",
+          "type": "string"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "institution",
+        "degree",
+        "dates"
+      ],
+      "title": "ResumeEducationEntry",
+      "type": "object"
+    },
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    },
+    "ResumeExperienceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "company": {
+          "minLength": 1,
+          "title": "Company",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "dates": {
+          "minLength": 1,
+          "title": "Dates",
+          "type": "string"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "dates"
+      ],
+      "title": "ResumeExperienceEntry",
+      "type": "object"
+    },
+    "ResumeHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "full_name": {
+          "minLength": 1,
+          "title": "Full Name",
+          "type": "string"
+        },
+        "email": {
+          "minLength": 1,
+          "title": "Email",
+          "type": "string"
+        },
+        "linkedin_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linkedin Url"
+        },
+        "github_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Github Url"
+        },
+        "portfolio_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Portfolio Url"
+        },
+        "publications_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publications Url"
+        }
+      },
+      "required": [
+        "full_name",
+        "email"
+      ],
+      "title": "ResumeHeader",
+      "type": "object"
+    },
+    "ResumeProjectEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "tech_stack": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tech Stack",
+          "type": "array"
+        },
+        "github_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Github Url"
+        },
+        "relevance_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Relevance Score",
+          "type": "number"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "relevance_score"
+      ],
+      "title": "ResumeProjectEntry",
+      "type": "object"
+    },
+    "ResumeSkillsSection": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Categories",
+          "type": "object"
+        },
+        "evidence_support": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/ResumeEvidenceSource"
+            },
+            "type": "array"
+          },
+          "title": "Evidence Support",
+          "type": "object"
+        }
+      },
+      "title": "ResumeSkillsSection",
+      "type": "object"
+    },
+    "ResumeValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning|deferred_until_rendering)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "ResumeValidationCheck",
+      "type": "object"
+    },
+    "ResumeValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "is_valid": {
+          "title": "Is Valid",
+          "type": "boolean"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ResumeValidationCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/ResumeValidationWarning"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "is_valid"
+      ],
+      "title": "ResumeValidationResult",
+      "type": "object"
+    },
+    "ResumeValidationWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning|deferred_until_rendering)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "claim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "recommended_fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommended Fix"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "ResumeValidationWarning",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "header": {
+      "$ref": "#/$defs/ResumeHeader"
+    },
+    "experience": {
+      "items": {
+        "$ref": "#/$defs/ResumeExperienceEntry"
+      },
+      "title": "Experience",
+      "type": "array"
+    },
+    "projects": {
+      "items": {
+        "$ref": "#/$defs/ResumeProjectEntry"
+      },
+      "title": "Projects",
+      "type": "array"
+    },
+    "skills": {
+      "$ref": "#/$defs/ResumeSkillsSection"
+    },
+    "education": {
+      "items": {
+        "$ref": "#/$defs/ResumeEducationEntry"
+      },
+      "title": "Education",
+      "type": "array"
+    },
+    "ats_report": {
+      "$ref": "#/$defs/AtsKeywordCoverageReport"
+    },
+    "validation_result": {
+      "$ref": "#/$defs/ResumeValidationResult"
+    },
+    "source_trace": {
+      "items": {
+        "$ref": "#/$defs/ResumeEvidenceSource"
+      },
+      "title": "Source Trace",
+      "type": "array"
+    },
+    "fit_report_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fit Report Id"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated At"
+    }
+  },
+  "required": [
+    "header",
+    "skills",
+    "ats_report",
+    "validation_result"
+  ],
+  "title": "ResumeContent",
+  "type": "object"
+}

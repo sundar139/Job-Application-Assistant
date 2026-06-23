@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    },
+    "ResumeValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning|deferred_until_rendering)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "ResumeValidationCheck",
+      "type": "object"
+    },
+    "ResumeValidationWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning|deferred_until_rendering)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "claim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "recommended_fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommended Fix"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "ResumeValidationWarning",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "is_valid": {
+      "title": "Is Valid",
+      "type": "boolean"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/ResumeValidationCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/ResumeValidationWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "is_valid"
+  ],
+  "title": "ResumeValidationResult",
+  "type": "object"
+}

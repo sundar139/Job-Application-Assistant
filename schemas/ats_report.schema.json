@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "required_keyword_coverage_percent": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Required Keyword Coverage Percent",
+      "type": "number"
+    },
+    "preferred_keyword_coverage_percent": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Preferred Keyword Coverage Percent",
+      "type": "number"
+    },
+    "supported_required_keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supported Required Keywords",
+      "type": "array"
+    },
+    "missing_supported_required_keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Supported Required Keywords",
+      "type": "array"
+    },
+    "unsupported_required_keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported Required Keywords",
+      "type": "array"
+    },
+    "matched_locations": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Matched Locations",
+      "type": "object"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "required_keyword_coverage_percent",
+    "preferred_keyword_coverage_percent"
+  ],
+  "title": "AtsKeywordCoverageReport",
+  "type": "object"
+}
