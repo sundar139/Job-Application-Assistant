@@ -11,6 +11,7 @@ from app.db.models import (  # noqa: F401
     Note,
     Reference,
     SelectedProject,
+    StructuredExtraction,
     ValidationResult,
 )
 from app.db.session import get_engine
