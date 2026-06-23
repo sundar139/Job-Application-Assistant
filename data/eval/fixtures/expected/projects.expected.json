@@ -1,0 +1,16 @@
+{
+  "project_names": [
+    "Contract Intelligence Assistant",
+    "Claims Triage Copilot",
+    "Treasury Forecast Workbench",
+    "Interview Prep Knowledge Graph",
+    "Incident Narrative Analyzer"
+  ],
+  "github_urls": [
+    "https://github.com/example/contract-intelligence-assistant",
+    "https://github.com/example/claims-triage-copilot",
+    "https://github.com/example/treasury-forecast-workbench",
+    "https://github.com/example/interview-prep-kg",
+    "https://github.com/example/incident-narrative-analyzer"
+  ]
+}
