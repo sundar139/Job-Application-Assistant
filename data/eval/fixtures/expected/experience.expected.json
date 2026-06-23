@@ -1,0 +1,19 @@
+{
+  "roles": [
+    {
+      "title": "Senior Machine Learning Engineer",
+      "company": "Meridian Labs",
+      "dates": "Jan 2021 - Present"
+    },
+    {
+      "title": "Machine Learning Engineer",
+      "company": "Northwind Analytics",
+      "dates": "Jun 2019 - Dec 2020"
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Blue Harbor Insights",
+      "dates": "Jul 2018 - May 2019"
+    }
+  ]
+}
