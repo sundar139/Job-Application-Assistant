@@ -9,12 +9,11 @@ Local-first assistant for managing job application workflows with document inges
 
 ## Backend Quick Start (Windows PowerShell)
 ```powershell
-cd "C:\Users\rohit\OneDrive\Documents\Personal Projects\Job Application Assistant\backend"
+cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend"
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-pytest
-ruff check .
-uvicorn app.main:app --reload
+.\.venv\Scripts\python.exe -m pip install --upgrade pip setuptools wheel
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
