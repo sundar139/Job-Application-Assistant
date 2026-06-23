@@ -1,0 +1,416 @@
+{
+  "$defs": {
+    "DimensionScore": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "raw_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Raw Score",
+          "type": "number"
+        },
+        "weighted_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Weighted Score",
+          "type": "number"
+        },
+        "matched_items": {
+          "items": {
+            "$ref": "#/$defs/MatchedItem"
+          },
+          "title": "Matched Items",
+          "type": "array"
+        },
+        "missing_items": {
+          "items": {
+            "$ref": "#/$defs/MissingItem"
+          },
+          "title": "Missing Items",
+          "type": "array"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "weight",
+        "raw_score",
+        "weighted_score",
+        "explanation"
+      ],
+      "title": "DimensionScore",
+      "type": "object"
+    },
+    "MatchEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "matched_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matched Value"
+        },
+        "source_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Kind"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "field_name",
+        "source_value"
+      ],
+      "title": "MatchEvidence",
+      "type": "object"
+    },
+    "MatchedItem": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "minLength": 1,
+          "title": "Item",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/MatchEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "title": "MatchedItem",
+      "type": "object"
+    },
+    "MissingItem": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "minLength": 1,
+          "title": "Item",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "reason"
+      ],
+      "title": "MissingItem",
+      "type": "object"
+    },
+    "ProjectRelevanceScore": {
+      "additionalProperties": false,
+      "properties": {
+        "project_name": {
+          "minLength": 1,
+          "title": "Project Name",
+          "type": "string"
+        },
+        "github_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Github Url"
+        },
+        "overall_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Overall Score",
+          "type": "number"
+        },
+        "tool_skill_overlap_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Tool Skill Overlap Score",
+          "type": "number"
+        },
+        "responsibility_overlap_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Responsibility Overlap Score",
+          "type": "number"
+        },
+        "domain_similarity_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Domain Similarity Score",
+          "type": "number"
+        },
+        "scale_complexity_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Scale Complexity Score",
+          "type": "number"
+        },
+        "measurable_impact_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Measurable Impact Score",
+          "type": "number"
+        },
+        "matched_skills": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Skills",
+          "type": "array"
+        },
+        "matched_responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Responsibilities",
+          "type": "array"
+        },
+        "matched_domains": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Domains",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/MatchEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "ranking_reason": {
+          "minLength": 1,
+          "title": "Ranking Reason",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_name",
+        "overall_score",
+        "tool_skill_overlap_score",
+        "responsibility_overlap_score",
+        "domain_similarity_score",
+        "scale_complexity_score",
+        "measurable_impact_score",
+        "ranking_reason"
+      ],
+      "title": "ProjectRelevanceScore",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Id"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "overall_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Overall Score",
+      "type": "number"
+    },
+    "score_band": {
+      "pattern": "^(low_fit|borderline_fit|good_fit|strong_fit)$",
+      "title": "Score Band",
+      "type": "string"
+    },
+    "recommendation": {
+      "pattern": "^(upskill_first|selective_application|apply|apply_with_networking)$",
+      "title": "Recommendation",
+      "type": "string"
+    },
+    "resume_generation_allowed": {
+      "title": "Resume Generation Allowed",
+      "type": "boolean"
+    },
+    "cover_letter_generation_allowed": {
+      "title": "Cover Letter Generation Allowed",
+      "type": "boolean"
+    },
+    "dimension_scores": {
+      "items": {
+        "$ref": "#/$defs/DimensionScore"
+      },
+      "title": "Dimension Scores",
+      "type": "array"
+    },
+    "strengths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Strengths",
+      "type": "array"
+    },
+    "critical_gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Critical Gaps",
+      "type": "array"
+    },
+    "reality_check": {
+      "minLength": 1,
+      "title": "Reality Check",
+      "type": "string"
+    },
+    "action_plan": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Action Plan",
+      "type": "array"
+    },
+    "timeline_estimate": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timeline Estimate"
+    },
+    "project_relevance_scores": {
+      "items": {
+        "$ref": "#/$defs/ProjectRelevanceScore"
+      },
+      "title": "Project Relevance Scores",
+      "type": "array"
+    },
+    "top_project_candidates": {
+      "items": {
+        "$ref": "#/$defs/ProjectRelevanceScore"
+      },
+      "title": "Top Project Candidates",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/MatchEvidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "overall_score",
+    "score_band",
+    "recommendation",
+    "resume_generation_allowed",
+    "cover_letter_generation_allowed",
+    "reality_check"
+  ],
+  "title": "FitReport",
+  "type": "object"
+}

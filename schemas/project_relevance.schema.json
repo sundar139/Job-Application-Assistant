@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "MatchEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "matched_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matched Value"
+        },
+        "source_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Kind"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "field_name",
+        "source_value"
+      ],
+      "title": "MatchEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_name": {
+      "minLength": 1,
+      "title": "Project Name",
+      "type": "string"
+    },
+    "github_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Github Url"
+    },
+    "overall_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Overall Score",
+      "type": "number"
+    },
+    "tool_skill_overlap_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Tool Skill Overlap Score",
+      "type": "number"
+    },
+    "responsibility_overlap_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Responsibility Overlap Score",
+      "type": "number"
+    },
+    "domain_similarity_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Domain Similarity Score",
+      "type": "number"
+    },
+    "scale_complexity_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Scale Complexity Score",
+      "type": "number"
+    },
+    "measurable_impact_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Measurable Impact Score",
+      "type": "number"
+    },
+    "matched_skills": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Skills",
+      "type": "array"
+    },
+    "matched_responsibilities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Responsibilities",
+      "type": "array"
+    },
+    "matched_domains": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Domains",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/MatchEvidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "ranking_reason": {
+      "minLength": 1,
+      "title": "Ranking Reason",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_name",
+    "overall_score",
+    "tool_skill_overlap_score",
+    "responsibility_overlap_score",
+    "domain_similarity_score",
+    "scale_complexity_score",
+    "measurable_impact_score",
+    "ranking_reason"
+  ],
+  "title": "ProjectRelevanceScore",
+  "type": "object"
+}
