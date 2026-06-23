@@ -1,3 +1,5 @@
+import re
+
 from app.models.experience import ExperienceRoleExtraction
 from app.models.profile import ProfileExtraction
 from app.models.project import ProjectExtraction
@@ -15,6 +17,10 @@ from app.services.resume.claim_validator import (
     supported_skills_and_tools,
     supported_titles,
 )
+
+
+def _extract_metric_tokens(text: str) -> set[str]:
+    return {match.lower() for match in re.findall(r"\d+(?:\.\d+)?%", text)}
 
 
 def _check(
@@ -177,18 +183,35 @@ def validate_resume_content(
     supported_tools = {
         item.lower() for item in supported_skills_and_tools(profile, projects, experience)
     }
+    supported_metrics: set[str] = set()
+    for metric in profile.metrics:
+        supported_metrics.update(_extract_metric_tokens(metric))
+    for project in projects:
+        for metric in project.metrics:
+            supported_metrics.update(_extract_metric_tokens(metric))
+    for role in experience:
+        for metric in role.metrics:
+            supported_metrics.update(_extract_metric_tokens(metric))
+
     observed_tools: set[str] = set()
+    observed_metrics: set[str] = set()
     for project in content.projects:
         observed_tools.update(item.lower() for item in project.tech_stack)
+        for bullet in project.bullets:
+            observed_metrics.update(_extract_metric_tokens(bullet))
+    for role in content.experience:
+        for bullet in role.bullets:
+            observed_metrics.update(_extract_metric_tokens(bullet))
     for skills in content.skills.categories.values():
         observed_tools.update(item.lower() for item in skills)
 
     unsupported_tools = sorted(item for item in observed_tools if item not in supported_tools)
+    unsupported_metrics = sorted(item for item in observed_metrics if item not in supported_metrics)
     checks.append(
         _check(
             "no_unsupported_tools",
-            not unsupported_tools,
-            "All listed tools and skills must be source-supported.",
+            not unsupported_tools and not unsupported_metrics,
+            "All listed tools, skills, and metrics must be source-supported.",
             "high",
         )
     )
@@ -202,6 +225,18 @@ def validate_resume_content(
                 claim=tool,
                 reason="Tool or skill not found in source support map.",
                 recommended_fix="Remove unsupported tool or skill.",
+            )
+        )
+    for metric in unsupported_metrics:
+        warnings.append(
+            _warning(
+                "no_unsupported_tools",
+                "fail",
+                "high",
+                "Unsupported metric detected.",
+                claim=metric,
+                reason="Metric is not found in source support map.",
+                recommended_fix="Remove unsupported metric or use source-backed value.",
             )
         )
 

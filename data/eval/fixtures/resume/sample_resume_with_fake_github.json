@@ -1,0 +1,949 @@
+{
+  "header": {
+    "full_name": "Alex Rivera",
+    "email": "alex.rivera@example.com",
+    "linkedin_url": null,
+    "github_url": "https://github.com/alexrivera",
+    "portfolio_url": null,
+    "publications_url": null
+  },
+  "experience": [
+    {
+      "title": "Senior Machine Learning Engineer",
+      "company": "Meridian Labs",
+      "location": "Atlanta, Georgia",
+      "dates": "Jan 2021 - Present",
+      "bullets": [
+        "Lead Designed and maintained LLM workflows with RAG using Python, achieving 32% reduction.",
+        "Lead Built AI-enabled enterprise applications using Python, achieving 32% reduction."
+      ],
+      "evidence_sources": [
+        {
+          "source_kind": "experience",
+          "field_name": "bullets",
+          "source_value": "Designed and maintained LLM workflows with RAG.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "title",
+          "source_value": "Senior Machine Learning Engineer",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "company",
+          "source_value": "Meridian Labs",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "dates",
+          "source_value": "Jan 2021 - Present",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "bullets",
+          "source_value": "Built AI-enabled enterprise applications.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "title",
+          "source_value": "Senior Machine Learning Engineer",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "company",
+          "source_value": "Meridian Labs",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "dates",
+          "source_value": "Jan 2021 - Present",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    },
+    {
+      "title": "Research Assistant",
+      "company": "Georgia State University",
+      "location": "Atlanta, Georgia",
+      "dates": "Aug 2018 - May 2019",
+      "bullets": [
+        "Led Built retrieval pipelines for faculty research assistants using Python, achieving 22% throughput improvement.",
+        "Led Implemented LLM API based literature triage workflows using Python, achieving 22% throughput improvement.",
+        "Led Improved annotation throughput by 22% using Python, achieving 22% throughput improvement."
+      ],
+      "evidence_sources": [
+        {
+          "source_kind": "experience",
+          "field_name": "bullets",
+          "source_value": "Built retrieval pipelines for faculty research assistants.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "title",
+          "source_value": "Research Assistant",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "company",
+          "source_value": "Georgia State University",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "dates",
+          "source_value": "Aug 2018 - May 2019",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "bullets",
+          "source_value": "Implemented LLM API based literature triage workflows.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "title",
+          "source_value": "Research Assistant",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "company",
+          "source_value": "Georgia State University",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "dates",
+          "source_value": "Aug 2018 - May 2019",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "bullets",
+          "source_value": "Improved annotation throughput by 22%.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "title",
+          "source_value": "Research Assistant",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "company",
+          "source_value": "Georgia State University",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "experience",
+          "field_name": "dates",
+          "source_value": "Aug 2018 - May 2019",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Claims Triage Copilot",
+      "tech_stack": [
+        "Python",
+        "LangChain",
+        "Vector Databases"
+      ],
+      "github_url": "https://github.com/fake-org/fabricated-repo",
+      "relevance_score": 41.0,
+      "bullets": [
+        "Built Built retrieval augmented generation endpoints using Python, achieving 18% precision improvement.",
+        "Built Designed LLM workflows for healthcare claim triage using Python, achieving 18% precision improvement."
+      ],
+      "evidence_sources": [
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Built retrieval augmented generation endpoints.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Claims Triage Copilot",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Designed LLM workflows for healthcare claim triage.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Claims Triage Copilot",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Claims Triage Copilot",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "fit_report",
+          "field_name": "project_relevance",
+          "source_value": "Claims Triage Copilot",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    },
+    {
+      "name": "Contract Intelligence Assistant",
+      "tech_stack": [
+        "Python",
+        "FastAPI",
+        "LangChain"
+      ],
+      "github_url": "https://github.com/example/contract-intelligence-assistant",
+      "relevance_score": 41.0,
+      "bullets": [
+        "Built Built AI-enabled enterprise applications using Python, achieving 27% reduction in review cycle.",
+        "Built Maintained LLM workflows for retrieval and generation using Python, achieving 27% reduction in review cycle."
+      ],
+      "evidence_sources": [
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Built AI-enabled enterprise applications.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Contract Intelligence Assistant",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Maintained LLM workflows for retrieval and generation.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Contract Intelligence Assistant",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Contract Intelligence Assistant",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "fit_report",
+          "field_name": "project_relevance",
+          "source_value": "Contract Intelligence Assistant",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    },
+    {
+      "name": "Incident Narrative Analyzer",
+      "tech_stack": [
+        "Python",
+        "FastAPI",
+        "ElasticSearch"
+      ],
+      "github_url": "https://github.com/example/incident-narrative-analyzer",
+      "relevance_score": 29.5,
+      "bullets": [
+        "Built Added explainable summary generation for incident reports using Python, delivering validated results.",
+        "Built Incident Narrative Analyzer using Python, delivering validated results."
+      ],
+      "evidence_sources": [
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Added explainable summary generation for incident reports.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Incident Narrative Analyzer",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Incident Narrative Analyzer",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Incident Narrative Analyzer",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Incident Narrative Analyzer",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "fit_report",
+          "field_name": "project_relevance",
+          "source_value": "Incident Narrative Analyzer",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    },
+    {
+      "name": "Interview Prep Knowledge Graph",
+      "tech_stack": [
+        "Python",
+        "FastAPI",
+        "Neo4j"
+      ],
+      "github_url": "https://github.com/example/interview-prep-kg",
+      "relevance_score": 23.5,
+      "bullets": [
+        "Built Implemented knowledge graph APIs using Python, achieving 35% query latency reduction.",
+        "Built Interview Prep Knowledge Graph using Python, achieving 35% query latency reduction."
+      ],
+      "evidence_sources": [
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Implemented knowledge graph APIs.",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Interview Prep Knowledge Graph",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "source_descriptions",
+          "source_value": "Interview Prep Knowledge Graph",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Interview Prep Knowledge Graph",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "projects",
+          "field_name": "name",
+          "source_value": "Interview Prep Knowledge Graph",
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "source_kind": "fit_report",
+          "field_name": "project_relevance",
+          "source_value": "Interview Prep Knowledge Graph",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "categories": {
+      "Agentic AI & LLM Orchestration": [
+        "RAG",
+        "LangChain",
+        "Vector Databases"
+      ],
+      "ML & Deep Learning": [
+        "Machine Learning"
+      ],
+      "Cloud & Deployment": [
+        "Docker"
+      ],
+      "Data Engineering & Databases": [
+        "Airflow"
+      ],
+      "MLOps & Observability": [],
+      "Programming & Tools": [
+        "Python",
+        "FastAPI",
+        "Collaboration",
+        "Communication",
+        "ElasticSearch",
+        "Neo4j",
+        "Pandas"
+      ]
+    },
+    "evidence_support": {
+      "Python": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Python",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "RAG": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "RAG",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "LangChain": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "LangChain",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "FastAPI": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "FastAPI",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Docker": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Docker",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Airflow": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Airflow",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Collaboration": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Collaboration",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Communication": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Communication",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "ElasticSearch": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "ElasticSearch",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Machine Learning": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Machine Learning",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Neo4j": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Neo4j",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Pandas": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Pandas",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "Vector Databases": [
+        {
+          "source_kind": "profile_or_project_or_experience",
+          "field_name": "skill_or_tool",
+          "source_value": "Vector Databases",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    }
+  },
+  "education": [
+    {
+      "institution": "Georgia State University",
+      "location": "Atlanta, Georgia",
+      "degree": "Bachelor of Science in Computer Science",
+      "dates": "2014 - 2018",
+      "evidence_sources": [
+        {
+          "source_kind": "profile",
+          "field_name": "education",
+          "source_value": "Bachelor of Science in Computer Science",
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ]
+    }
+  ],
+  "ats_report": {
+    "required_keyword_coverage_percent": 100.0,
+    "preferred_keyword_coverage_percent": 100.0,
+    "supported_required_keywords": [
+      "Docker",
+      "FastAPI",
+      "LangChain",
+      "Python",
+      "RAG"
+    ],
+    "missing_supported_required_keywords": [],
+    "unsupported_required_keywords": [
+      "LLM APIs"
+    ],
+    "matched_locations": {
+      "Python": [
+        "experience[0].bullets[0]",
+        "experience[0].bullets[1]",
+        "experience[1].bullets[0]",
+        "experience[1].bullets[1]",
+        "experience[1].bullets[2]",
+        "projects[0].bullets[0]",
+        "projects[0].bullets[1]",
+        "projects[0].tech_stack",
+        "projects[1].bullets[0]",
+        "projects[1].bullets[1]",
+        "projects[1].tech_stack",
+        "projects[2].bullets[0]",
+        "projects[2].bullets[1]",
+        "projects[2].tech_stack",
+        "projects[3].bullets[0]",
+        "projects[3].bullets[1]",
+        "projects[3].tech_stack",
+        "skills[Programming & Tools]"
+      ],
+      "RAG": [
+        "experience[0].bullets[0]",
+        "skills[Agentic AI & LLM Orchestration]"
+      ],
+      "LangChain": [
+        "projects[0].tech_stack",
+        "projects[1].tech_stack",
+        "skills[Agentic AI & LLM Orchestration]"
+      ],
+      "FastAPI": [
+        "projects[1].tech_stack",
+        "projects[2].tech_stack",
+        "projects[3].tech_stack",
+        "skills[Programming & Tools]"
+      ],
+      "Docker": [
+        "skills[Cloud & Deployment]"
+      ]
+    },
+    "warnings": []
+  },
+  "validation_result": {
+    "is_valid": true,
+    "checks": [],
+    "warnings": []
+  },
+  "source_trace": [
+    {
+      "source_kind": "experience",
+      "field_name": "bullets",
+      "source_value": "Designed and maintained LLM workflows with RAG.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "title",
+      "source_value": "Senior Machine Learning Engineer",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "company",
+      "source_value": "Meridian Labs",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "dates",
+      "source_value": "Jan 2021 - Present",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "bullets",
+      "source_value": "Built AI-enabled enterprise applications.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "title",
+      "source_value": "Senior Machine Learning Engineer",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "company",
+      "source_value": "Meridian Labs",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "dates",
+      "source_value": "Jan 2021 - Present",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "bullets",
+      "source_value": "Built retrieval pipelines for faculty research assistants.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "title",
+      "source_value": "Research Assistant",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "company",
+      "source_value": "Georgia State University",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "dates",
+      "source_value": "Aug 2018 - May 2019",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "bullets",
+      "source_value": "Implemented LLM API based literature triage workflows.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "title",
+      "source_value": "Research Assistant",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "company",
+      "source_value": "Georgia State University",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "dates",
+      "source_value": "Aug 2018 - May 2019",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "bullets",
+      "source_value": "Improved annotation throughput by 22%.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "title",
+      "source_value": "Research Assistant",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "company",
+      "source_value": "Georgia State University",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "experience",
+      "field_name": "dates",
+      "source_value": "Aug 2018 - May 2019",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Built retrieval augmented generation endpoints.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Claims Triage Copilot",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Designed LLM workflows for healthcare claim triage.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Claims Triage Copilot",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Claims Triage Copilot",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "fit_report",
+      "field_name": "project_relevance",
+      "source_value": "Claims Triage Copilot",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Built AI-enabled enterprise applications.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Contract Intelligence Assistant",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Maintained LLM workflows for retrieval and generation.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Contract Intelligence Assistant",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Contract Intelligence Assistant",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "fit_report",
+      "field_name": "project_relevance",
+      "source_value": "Contract Intelligence Assistant",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Added explainable summary generation for incident reports.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Incident Narrative Analyzer",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Incident Narrative Analyzer",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Incident Narrative Analyzer",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Incident Narrative Analyzer",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "fit_report",
+      "field_name": "project_relevance",
+      "source_value": "Incident Narrative Analyzer",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Implemented knowledge graph APIs.",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Interview Prep Knowledge Graph",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "source_descriptions",
+      "source_value": "Interview Prep Knowledge Graph",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Interview Prep Knowledge Graph",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "projects",
+      "field_name": "name",
+      "source_value": "Interview Prep Knowledge Graph",
+      "source_document_id": null,
+      "source_filename": null
+    },
+    {
+      "source_kind": "fit_report",
+      "field_name": "project_relevance",
+      "source_value": "Interview Prep Knowledge Graph",
+      "source_document_id": null,
+      "source_filename": null
+    }
+  ],
+  "fit_report_id": null,
+  "chat_id": null,
+  "generated_at": "2026-06-23T21:20:45.059423Z"
+}

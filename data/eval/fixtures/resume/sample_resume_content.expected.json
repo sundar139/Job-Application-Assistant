@@ -1,0 +1,35 @@
+{
+  "blocked": false,
+  "project_count": 4,
+  "project_names": [
+    "Claims Triage Copilot",
+    "Contract Intelligence Assistant",
+    "Incident Narrative Analyzer",
+    "Interview Prep Knowledge Graph"
+  ],
+  "project_bullet_counts": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "experience_bullet_counts": {
+    "Senior Machine Learning Engineer": 2,
+    "Research Assistant": 3
+  },
+  "skills_categories": [
+    "Agentic AI & LLM Orchestration",
+    "Cloud & Deployment",
+    "Data Engineering & Databases",
+    "ML & Deep Learning",
+    "MLOps & Observability",
+    "Programming & Tools"
+  ],
+  "github_links": [
+    "https://github.com/example/claims-triage-copilot",
+    "https://github.com/example/contract-intelligence-assistant",
+    "https://github.com/example/incident-narrative-analyzer",
+    "https://github.com/example/interview-prep-kg"
+  ],
+  "required_keyword_coverage_percent": 100.0
+}

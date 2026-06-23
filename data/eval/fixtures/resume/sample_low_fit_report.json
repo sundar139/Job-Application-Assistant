@@ -1,0 +1,409 @@
+{
+  "id": null,
+  "chat_id": null,
+  "overall_score": 18.45,
+  "score_band": "low_fit",
+  "recommendation": "upskill_first",
+  "resume_generation_allowed": false,
+  "cover_letter_generation_allowed": false,
+  "dimension_scores": [
+    {
+      "name": "Essential skills and tools alignment",
+      "weight": 40.0,
+      "raw_score": 5.0,
+      "weighted_score": 2.0,
+      "matched_items": [
+        {
+          "item": "Machine Learning",
+          "evidence": [
+            {
+              "field_name": "profile.skills",
+              "source_value": "Machine Learning",
+              "matched_value": "Machine Learning",
+              "source_kind": "profile",
+              "source_document_id": null,
+              "source_filename": null
+            }
+          ]
+        }
+      ],
+      "missing_items": [
+        {
+          "item": "Rust",
+          "reason": "No deterministic match found in profile/projects/experience"
+        },
+        {
+          "item": "Kubernetes",
+          "reason": "No deterministic match found in profile/projects/experience"
+        },
+        {
+          "item": "Go",
+          "reason": "No deterministic match found in profile/projects/experience"
+        },
+        {
+          "item": "Distributed Systems",
+          "reason": "No deterministic match found in profile/projects/experience"
+        },
+        {
+          "item": "Terraform",
+          "reason": "No deterministic match found in profile/projects/experience"
+        },
+        {
+          "item": "Kafka",
+          "reason": "No deterministic match found in profile/projects/experience"
+        }
+      ],
+      "explanation": "Deterministic required/preferred skill and tool overlap across profile, projects, and experience."
+    },
+    {
+      "name": "Project relevance",
+      "weight": 20.0,
+      "raw_score": 14.75,
+      "weighted_score": 2.95,
+      "matched_items": [
+        {
+          "item": "Claims Triage Copilot",
+          "evidence": [
+            {
+              "field_name": "project_relevance",
+              "source_value": "Claims Triage Copilot",
+              "matched_value": "16.0",
+              "source_kind": "projects",
+              "source_document_id": null,
+              "source_filename": null
+            }
+          ]
+        },
+        {
+          "item": "Contract Intelligence Assistant",
+          "evidence": [
+            {
+              "field_name": "project_relevance",
+              "source_value": "Contract Intelligence Assistant",
+              "matched_value": "16.0",
+              "source_kind": "projects",
+              "source_document_id": null,
+              "source_filename": null
+            }
+          ]
+        },
+        {
+          "item": "Interview Prep Knowledge Graph",
+          "evidence": [
+            {
+              "field_name": "project_relevance",
+              "source_value": "Interview Prep Knowledge Graph",
+              "matched_value": "13.5",
+              "source_kind": "projects",
+              "source_document_id": null,
+              "source_filename": null
+            }
+          ]
+        },
+        {
+          "item": "Treasury Forecast Workbench",
+          "evidence": [
+            {
+              "field_name": "project_relevance",
+              "source_value": "Treasury Forecast Workbench",
+              "matched_value": "13.5",
+              "source_kind": "projects",
+              "source_document_id": null,
+              "source_filename": null
+            }
+          ]
+        },
+        {
+          "item": "Incident Narrative Analyzer",
+          "evidence": [
+            {
+              "field_name": "project_relevance",
+              "source_value": "Incident Narrative Analyzer",
+              "matched_value": "9.5",
+              "source_kind": "projects",
+              "source_document_id": null,
+              "source_filename": null
+            }
+          ]
+        }
+      ],
+      "missing_items": [],
+      "explanation": "Deterministic weighted project relevance aggregation."
+    },
+    {
+      "name": "Experience and seniority alignment",
+      "weight": 15.0,
+      "raw_score": 90.0,
+      "weighted_score": 13.5,
+      "matched_items": [
+        {
+          "item": "Research Assistant",
+          "evidence": []
+        },
+        {
+          "item": "Senior Machine Learning Engineer",
+          "evidence": []
+        }
+      ],
+      "missing_items": [],
+      "explanation": "Deterministic role-count and seniority requirement alignment."
+    },
+    {
+      "name": "Domain and industry relevance",
+      "weight": 10.0,
+      "raw_score": 0.0,
+      "weighted_score": 0.0,
+      "matched_items": [],
+      "missing_items": [
+        {
+          "item": "Automotive",
+          "reason": "No deterministic domain match"
+        },
+        {
+          "item": "Embedded Systems",
+          "reason": "No deterministic domain match"
+        }
+      ],
+      "explanation": "Deterministic domain overlap using profile and project domains."
+    },
+    {
+      "name": "Education, location, and work authorization fit",
+      "weight": 10.0,
+      "raw_score": 0.0,
+      "weighted_score": 0.0,
+      "matched_items": [],
+      "missing_items": [
+        {
+          "item": "Degree requirement mismatch",
+          "reason": "Degree requirement mismatch"
+        },
+        {
+          "item": "Work authorization requirement not verified",
+          "reason": "Work authorization requirement not verified"
+        }
+      ],
+      "explanation": "Deterministic checks across education, location, and authorization."
+    },
+    {
+      "name": "Soft skills, leadership, and communication evidence",
+      "weight": 5.0,
+      "raw_score": 0.0,
+      "weighted_score": 0.0,
+      "matched_items": [],
+      "missing_items": [
+        {
+          "item": "Executive communication",
+          "reason": "No deterministic evidence"
+        },
+        {
+          "item": "People management",
+          "reason": "No deterministic evidence"
+        }
+      ],
+      "explanation": "Deterministic soft-skill and leadership evidence matching."
+    }
+  ],
+  "strengths": [
+    "Strong experience and seniority alignment (90.0)"
+  ],
+  "critical_gaps": [
+    "Rust",
+    "Kubernetes",
+    "Go",
+    "Distributed Systems",
+    "Terraform",
+    "Kafka",
+    "Degree requirement mismatch",
+    "Work authorization requirement not verified"
+  ],
+  "reality_check": "Score is deterministic from structured matching and does not depend on live model scoring.",
+  "action_plan": [
+    "Resolve gap: Rust",
+    "Resolve gap: Kubernetes",
+    "Resolve gap: Go",
+    "Resolve gap: Distributed Systems"
+  ],
+  "timeline_estimate": "2-4 months",
+  "project_relevance_scores": [
+    {
+      "project_name": "Claims Triage Copilot",
+      "github_url": "https://github.com/example/claims-triage-copilot",
+      "overall_score": 16.0,
+      "tool_skill_overlap_score": 0.0,
+      "responsibility_overlap_score": 0.0,
+      "domain_similarity_score": 0.0,
+      "scale_complexity_score": 100.0,
+      "measurable_impact_score": 60.0,
+      "matched_skills": [],
+      "matched_responsibilities": [],
+      "matched_domains": [],
+      "evidence": [
+        {
+          "field_name": "project_name",
+          "source_value": "Claims Triage Copilot",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "field_name": "tech_stack",
+          "source_value": "Python, LangChain, Vector Databases",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "ranking_reason": "Deterministic weighted overlap across skills, responsibilities, domain, scale, and impact.",
+      "warnings": []
+    },
+    {
+      "project_name": "Contract Intelligence Assistant",
+      "github_url": "https://github.com/example/contract-intelligence-assistant",
+      "overall_score": 16.0,
+      "tool_skill_overlap_score": 0.0,
+      "responsibility_overlap_score": 0.0,
+      "domain_similarity_score": 0.0,
+      "scale_complexity_score": 100.0,
+      "measurable_impact_score": 60.0,
+      "matched_skills": [],
+      "matched_responsibilities": [],
+      "matched_domains": [],
+      "evidence": [
+        {
+          "field_name": "project_name",
+          "source_value": "Contract Intelligence Assistant",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "field_name": "tech_stack",
+          "source_value": "Python, FastAPI, LangChain",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "ranking_reason": "Deterministic weighted overlap across skills, responsibilities, domain, scale, and impact.",
+      "warnings": []
+    },
+    {
+      "project_name": "Interview Prep Knowledge Graph",
+      "github_url": "https://github.com/example/interview-prep-kg",
+      "overall_score": 13.5,
+      "tool_skill_overlap_score": 0.0,
+      "responsibility_overlap_score": 0.0,
+      "domain_similarity_score": 0.0,
+      "scale_complexity_score": 75.0,
+      "measurable_impact_score": 60.0,
+      "matched_skills": [],
+      "matched_responsibilities": [],
+      "matched_domains": [],
+      "evidence": [
+        {
+          "field_name": "project_name",
+          "source_value": "Interview Prep Knowledge Graph",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "field_name": "tech_stack",
+          "source_value": "Python, FastAPI, Neo4j",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "ranking_reason": "Deterministic weighted overlap across skills, responsibilities, domain, scale, and impact.",
+      "warnings": []
+    },
+    {
+      "project_name": "Treasury Forecast Workbench",
+      "github_url": "https://github.com/example/treasury-forecast-workbench",
+      "overall_score": 13.5,
+      "tool_skill_overlap_score": 0.0,
+      "responsibility_overlap_score": 0.0,
+      "domain_similarity_score": 0.0,
+      "scale_complexity_score": 75.0,
+      "measurable_impact_score": 60.0,
+      "matched_skills": [],
+      "matched_responsibilities": [],
+      "matched_domains": [],
+      "evidence": [
+        {
+          "field_name": "project_name",
+          "source_value": "Treasury Forecast Workbench",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "field_name": "tech_stack",
+          "source_value": "Python, Pandas, Airflow",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "ranking_reason": "Deterministic weighted overlap across skills, responsibilities, domain, scale, and impact.",
+      "warnings": []
+    },
+    {
+      "project_name": "Incident Narrative Analyzer",
+      "github_url": "https://github.com/example/incident-narrative-analyzer",
+      "overall_score": 9.5,
+      "tool_skill_overlap_score": 0.0,
+      "responsibility_overlap_score": 0.0,
+      "domain_similarity_score": 0.0,
+      "scale_complexity_score": 75.0,
+      "measurable_impact_score": 20.0,
+      "matched_skills": [],
+      "matched_responsibilities": [],
+      "matched_domains": [],
+      "evidence": [
+        {
+          "field_name": "project_name",
+          "source_value": "Incident Narrative Analyzer",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        },
+        {
+          "field_name": "tech_stack",
+          "source_value": "Python, FastAPI, ElasticSearch",
+          "matched_value": null,
+          "source_kind": null,
+          "source_document_id": null,
+          "source_filename": null
+        }
+      ],
+      "ranking_reason": "Deterministic weighted overlap across skills, responsibilities, domain, scale, and impact.",
+      "warnings": []
+    }
+  ],
+  "top_project_candidates": [],
+  "warnings": [
+    "Work authorization requirement present but profile has no explicit authorization field.",
+    "Low-fit score blocks resume and cover letter generation until critical gaps are addressed."
+  ],
+  "evidence": [
+    {
+      "field_name": "profile.skills",
+      "source_value": "Machine Learning",
+      "matched_value": "Machine Learning",
+      "source_kind": "profile",
+      "source_document_id": null,
+      "source_filename": null
+    }
+  ]
+}
