@@ -1,0 +1,16 @@
+{
+  "required_placeholders": [
+    "DATE",
+    "FULL_NAME",
+    "LOCATION",
+    "PHONE",
+    "EMAIL",
+    "HIRING_MANAGER_NAME",
+    "COMPANY_NAME",
+    "COMPANY_ADDRESS",
+    "OPENING_PARAGRAPH",
+    "PROJECT_ALIGNMENT_PARAGRAPH",
+    "EXPERIENCE_ALIGNMENT_PARAGRAPH",
+    "CLOSING_PARAGRAPH"
+  ]
+}

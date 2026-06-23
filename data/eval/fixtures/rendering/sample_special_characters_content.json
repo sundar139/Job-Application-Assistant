@@ -1,0 +1,16 @@
+{
+  "company_name": "Pond & Company",
+  "text_samples": {
+    "ampersand": "Pond & Company",
+    "percent": "100% success",
+    "dollar": "$5000 budget",
+    "hash": "Issue #42",
+    "underscore": "Python_Repo",
+    "lbrace": "{alpha}",
+    "rbrace": "beta}",
+    "tilde": "home~user",
+    "caret": "2^10",
+    "backslash": "C:\\temp\\file"
+  },
+  "url": "https://github.com/user/repo_name"
+}
