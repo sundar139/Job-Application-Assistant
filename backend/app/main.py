@@ -1,0 +1,25 @@
+import os
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from app.api.routes.chats import router as chats_router
+from app.api.routes.documents import router as documents_router
+from app.api.routes.health import router as health_router
+from app.core.logging import configure_logging
+from app.db.init_db import init_db
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    configure_logging()
+    if os.getenv("SKIP_STARTUP_DB_INIT", "0") != "1":
+        init_db()
+    yield
+
+
+app = FastAPI(title="Job Application Assistant Backend", lifespan=lifespan)
+
+app.include_router(health_router)
+app.include_router(chats_router)
+app.include_router(documents_router)

@@ -1,0 +1,20 @@
+from app.db.base import Base
+from app.db.models import (  # noqa: F401
+    Application,
+    Chat,
+    Contact,
+    Document,
+    FitReport,
+    GeneratedArtifact,
+    Memory,
+    Message,
+    Note,
+    Reference,
+    SelectedProject,
+    ValidationResult,
+)
+from app.db.session import get_engine
+
+
+def init_db() -> None:
+    Base.metadata.create_all(bind=get_engine())
