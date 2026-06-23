@@ -9,6 +9,18 @@ Local-first assistant for managing job application workflows with document inges
 - No-fabrication policy: missing values return `null` or `[]`, never invented facts.
 - Parser tests do not require live Ollama; deterministic fixtures are used for repeatability.
 
+## Fit Scoring
+- Deterministic weighted fit scoring across six dimensions with strict threshold bands.
+- Project relevance ranking with stable deterministic ordering.
+- Gap analysis and recommendation decision support derived only from structured evidence.
+- Low-fit hard blocking rule below score `60` for both resume and cover-letter generation.
+- Fit analysis persistence in database tables (`fit_reports`, `selected_projects`).
+
+### Fit Analysis API
+- `POST /api/chats/{chat_id}/fit-analysis`
+- `GET /api/chats/{chat_id}/fit-analysis`
+- `GET /api/chats/{chat_id}/fit-analysis/{fit_report_id}`
+
 ## Repository Layout
 - `backend/`: FastAPI backend, SQLite models, services, and tests.
 - `data/eval/fixtures/`: deterministic synthetic fixture corpus.
@@ -35,7 +47,18 @@ cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend
 .\.venv\Scripts\python.exe -m pytest tests\integration\test_structured_extraction_api.py
 ```
 
+## Fit Scoring Test Commands
+```powershell
+cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend"
+.\.venv\Scripts\python.exe -m pytest tests\unit\test_fit_scorer.py
+.\.venv\Scripts\python.exe -m pytest tests\unit\test_gap_analyzer.py
+.\.venv\Scripts\python.exe -m pytest tests\unit\test_fit_analysis_service.py
+.\.venv\Scripts\python.exe -m pytest tests\integration\test_fit_analysis_api.py
+.\.venv\Scripts\python.exe -m pytest tests\regression
+```
+
 ## Documentation
 - Structured extraction workflow and endpoint usage: `docs/structured_extraction.md`
+- Fit scoring workflow and endpoint usage: `docs/fit_scoring.md`
 - Backend environment setup: `docs/backend_setup.md`
 - Regression notes: `docs/regression_log.md`

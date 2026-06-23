@@ -8,6 +8,8 @@
 - Ollama client wrapper with task-to-model routing.
 - Structured extraction parsers for job descriptions, profile/resume text, projects, and experience documents.
 - Evidence-traced extraction outputs persisted in `structured_extractions`.
+- Deterministic fit scoring engine with weighted dimensions and project relevance ranking.
+- Gap analysis and recommendation engine for fit decision support.
 
 ## Current Backend Capabilities
 - Health endpoint with environment and database connectivity status.
@@ -22,6 +24,13 @@
 	- `POST /api/chats/{chat_id}/extraction/run`
 - Root-level JSON schemas exported to `schemas/`.
 - Strict no-fabrication extraction policy with literal evidence metadata.
+- Fit scoring and analysis:
+	- `POST /api/chats/{chat_id}/fit-analysis`
+	- `GET /api/chats/{chat_id}/fit-analysis`
+	- `GET /api/chats/{chat_id}/fit-analysis/{fit_report_id}`
+	- deterministic score banding and recommendation thresholds
+	- strict low-fit generation blocking below score `60`
+	- persisted reports (`fit_reports`) and selected projects (`selected_projects`)
 
 ## Planned Expansion
 - Additional generation and validation workflows will be layered on top of the current schema and services.
