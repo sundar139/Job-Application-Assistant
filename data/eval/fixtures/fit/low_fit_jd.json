@@ -1,0 +1,26 @@
+{
+  "company_name": "Pond & Company",
+  "job_title": "Principal AI Platform Architect",
+  "location": "Berlin",
+  "work_mode": "Onsite",
+  "employment_type": "Full-Time",
+  "seniority_level": "Senior",
+  "required_skills": ["Rust", "Kubernetes", "Go", "Distributed Systems"],
+  "preferred_skills": ["Machine Learning"],
+  "required_tools": ["Terraform", "Kafka"],
+  "preferred_tools": ["Snowflake"],
+  "degree_requirements": ["PhD in Computer Science"],
+  "certification_requirements": ["CISSP"],
+  "domain_requirements": ["Automotive", "Embedded Systems"],
+  "years_of_experience": "10 years",
+  "responsibilities": [
+    "Lead distributed systems architecture",
+    "Build globally scaled low-latency services"
+  ],
+  "work_authorization_constraints": "EU work authorization required",
+  "travel_requirements": "Up to 30%",
+  "soft_skills": ["Executive communication"],
+  "leadership_requirements": ["People management"],
+  "ats_keywords": ["Rust", "Kubernetes"],
+  "evidence": []
+}

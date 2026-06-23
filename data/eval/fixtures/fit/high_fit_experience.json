@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Senior Machine Learning Engineer",
+    "company": "Meridian Labs",
+    "location": "Atlanta, Georgia",
+    "dates": "Jan 2021 - Present",
+    "bullets": [
+      "Built AI-enabled enterprise applications.",
+      "Designed and maintained LLM workflows with RAG.",
+      "Collaborated across engineering and product teams."
+    ],
+    "tools": ["Python", "FastAPI", "LangChain", "Docker"],
+    "metrics": ["32% reduction"],
+    "evidence": []
+  },
+  {
+    "title": "Machine Learning Engineer",
+    "company": "Northwind Analytics",
+    "location": "Charlotte, North Carolina",
+    "dates": "Jun 2019 - Dec 2020",
+    "bullets": [
+      "Implemented natural language processing services.",
+      "Improved model precision by 14%."
+    ],
+    "tools": ["Python", "FastAPI"],
+    "metrics": ["14% precision improvement"],
+    "evidence": []
+  }
+]

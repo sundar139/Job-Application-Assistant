@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Contract Intelligence Assistant",
+    "role": "Lead Engineer",
+    "tech_stack": ["Python", "FastAPI", "LangChain"],
+    "github_url": "https://github.com/example/contract-intelligence-assistant",
+    "domain": "Enterprise Applications",
+    "metrics": ["27% reduction in review cycle"],
+    "dates": "Jan 2024 - Present",
+    "source_descriptions": [
+      "Built AI-enabled enterprise applications.",
+      "Maintained LLM workflows for retrieval and generation."
+    ],
+    "evidence": []
+  },
+  {
+    "name": "Claims Triage Copilot",
+    "role": "ML Engineer",
+    "tech_stack": ["Python", "LangChain", "Vector Databases"],
+    "github_url": "https://github.com/example/claims-triage-copilot",
+    "domain": "Healthcare",
+    "metrics": ["18% precision improvement"],
+    "dates": "May 2023 - Dec 2023",
+    "source_descriptions": [
+      "Designed LLM workflows for healthcare claim triage.",
+      "Built retrieval augmented generation endpoints."
+    ],
+    "evidence": []
+  },
+  {
+    "name": "Treasury Forecast Workbench",
+    "role": "Data Engineer",
+    "tech_stack": ["Python", "Pandas", "Airflow"],
+    "github_url": "https://github.com/example/treasury-forecast-workbench",
+    "domain": "FinTech",
+    "metrics": ["12% forecast stability gain"],
+    "dates": "Jan 2023 - Apr 2023",
+    "source_descriptions": [
+      "Built deterministic data services for forecasting."
+    ],
+    "evidence": []
+  },
+  {
+    "name": "Interview Prep Knowledge Graph",
+    "role": "Platform Engineer",
+    "tech_stack": ["Python", "FastAPI", "Neo4j"],
+    "github_url": "https://github.com/example/interview-prep-kg",
+    "domain": "EdTech",
+    "metrics": ["35% query latency reduction"],
+    "dates": "Aug 2022 - Dec 2022",
+    "source_descriptions": [
+      "Implemented knowledge graph APIs."
+    ],
+    "evidence": []
+  },
+  {
+    "name": "Incident Narrative Analyzer",
+    "role": "Software Engineer",
+    "tech_stack": ["Python", "FastAPI", "ElasticSearch"],
+    "github_url": "https://github.com/example/incident-narrative-analyzer",
+    "domain": "Enterprise Applications",
+    "metrics": [],
+    "dates": "Feb 2022 - Jul 2022",
+    "source_descriptions": [
+      "Added explainable summary generation for incident reports."
+    ],
+    "evidence": []
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "contact": {
+    "name": "Alex Rivera",
+    "email": "alex.rivera@example.com",
+    "phone": null,
+    "location": "Atlanta, Georgia"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science",
+      "institution": "Georgia State University",
+      "dates": "2014 - 2018",
+      "location": "Atlanta, Georgia",
+      "evidence": []
+    }
+  ],
+  "experience_roles": [
+    {
+      "title": "Senior Machine Learning Engineer",
+      "employer": "Meridian Labs",
+      "location": "Atlanta, Georgia",
+      "dates": "Jan 2021 - Present",
+      "bullets": [
+        "Built AI-enabled enterprise applications for healthcare clients.",
+        "Designed and maintained LLM workflows with RAG patterns.",
+        "Led collaboration with product and platform teams."
+      ],
+      "evidence": []
+    }
+  ],
+  "projects": [],
+  "skills": ["Python", "RAG", "Machine Learning", "Communication", "Collaboration"],
+  "certifications": [],
+  "publications": [],
+  "links": ["https://github.com/alexrivera"],
+  "metrics": ["32%", "14%"],
+  "tools": ["FastAPI", "LangChain", "Docker", "Vector Databases"],
+  "domains": ["Healthcare", "Enterprise Applications"],
+  "dates": ["Jan 2021 - Present"],
+  "evidence": []
+}

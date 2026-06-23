@@ -1,0 +1,26 @@
+{
+  "company_name": "Pond & Company",
+  "job_title": "AI Engineer",
+  "location": "Georgia",
+  "work_mode": "Hybrid",
+  "employment_type": "Full-Time",
+  "seniority_level": "Mid-Senior",
+  "required_skills": ["Python", "RAG", "LLM APIs"],
+  "preferred_skills": ["LangChain", "Vector Databases"],
+  "required_tools": ["FastAPI"],
+  "preferred_tools": ["Docker"],
+  "degree_requirements": ["Bachelor of Science in Computer Science"],
+  "certification_requirements": [],
+  "domain_requirements": ["Healthcare", "Enterprise Applications"],
+  "years_of_experience": "3+ years",
+  "responsibilities": [
+    "Build AI-enabled enterprise applications",
+    "Design and maintain LLM workflows"
+  ],
+  "work_authorization_constraints": null,
+  "travel_requirements": null,
+  "soft_skills": ["Communication"],
+  "leadership_requirements": ["Collaboration"],
+  "ats_keywords": ["Python", "RAG", "LLM"],
+  "evidence": []
+}
