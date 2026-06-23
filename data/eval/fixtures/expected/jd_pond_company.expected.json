@@ -1,0 +1,23 @@
+{
+  "company_name": "Pond & Company",
+  "job_title": "AI Engineer",
+  "location": "Georgia",
+  "work_mode": "Hybrid",
+  "required_skills": [
+    "Python",
+    "RAG",
+    "LLM APIs",
+    "Enterprise Applications"
+  ],
+  "preferred_skills": [
+    "LangChain",
+    "Vector Databases",
+    "Cloud Deployment"
+  ],
+  "ats_keywords": [
+    "AI Engineer",
+    "RAG",
+    "LLM",
+    "Python"
+  ]
+}
