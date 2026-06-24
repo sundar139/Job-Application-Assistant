@@ -1,0 +1,32 @@
+[
+  {
+    "query": "site:linkedin.com/in \"Pond & Company\" \"Recruiter\" \"AI Engineer\"",
+    "category": "recruiter",
+    "rationale": "Find recruiters at the company hiring for this role."
+  },
+  {
+    "query": "site:linkedin.com/in \"Pond & Company\" \"Talent Acquisition\"",
+    "category": "talent_acquisition",
+    "rationale": "Find talent acquisition partners who manage the pipeline."
+  },
+  {
+    "query": "site:linkedin.com/in \"Pond & Company\" \"Hiring Manager\" \"Machine Learning Engineer\"",
+    "category": "hiring_manager",
+    "rationale": "Find the likely hiring manager for the target department."
+  },
+  {
+    "query": "site:linkedin.com/in \"Pond & Company\" \"AI Engineer\"",
+    "category": "role_peers",
+    "rationale": "Find people already doing this role to learn and connect."
+  },
+  {
+    "query": "site:linkedin.com/in \"Pond & Company\" \"Machine Learning Engineer\"",
+    "category": "role_peers",
+    "rationale": "Find employees with Machine Learning Engineer experience at the company."
+  },
+  {
+    "query": "site:linkedin.com/in \"Pond & Company\" \"Kennesaw State University\"",
+    "category": "alumni",
+    "rationale": "Find alumni from Kennesaw State University at the company."
+  }
+]
