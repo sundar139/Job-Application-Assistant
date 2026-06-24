@@ -182,10 +182,75 @@ class Contact(TimestampMixin, Base):
     __tablename__ = "contacts"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    name: Mapped[str] = mapped_column(String(255))
+    chat_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="CASCADE"), index=True, nullable=True
+    )
+    name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    company: Mapped[str] = mapped_column(String(255))
+    role_or_title: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    source: Mapped[str] = mapped_column(String(100), default="manual_search")
+    priority: Mapped[str] = mapped_column(String(20), default="medium")
+    status: Mapped[str] = mapped_column(String(30), default="to_find")
+    search_query_used: Mapped[str | None] = mapped_column(Text, nullable=True)
+    linkedin_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
     email: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    company: Mapped[str | None] = mapped_column(String(255), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    last_contacted_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    next_follow_up_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
+class ContactEvent(TimestampMixin, Base):
+    __tablename__ = "contact_events"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    contact_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("contacts.id", ondelete="CASCADE"), index=True
+    )
+    chat_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    event_type: Mapped[str] = mapped_column(String(50))
+    detail: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class StrategyPackageRecord(TimestampMixin, Base):
+    __tablename__ = "strategy_packages"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    chat_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="CASCADE"), index=True
+    )
+    fit_report_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    resume_content_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    cover_letter_content_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    payload_json: Mapped[str] = mapped_column(Text)
+    validation_status: Mapped[str] = mapped_column(String(30), default="valid")
+
+
+class GeneratedEmailRecord(TimestampMixin, Base):
+    __tablename__ = "generated_emails"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    chat_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="CASCADE"), index=True
+    )
+    email_type: Mapped[str] = mapped_column(String(50), index=True)
+    payload_json: Mapped[str] = mapped_column(Text)
+    validation_status: Mapped[str] = mapped_column(String(30), default="valid")
+
+
+class NetworkingPlanRecord(TimestampMixin, Base):
+    __tablename__ = "networking_plans"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    chat_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="CASCADE"), index=True
+    )
+    payload_json: Mapped[str] = mapped_column(Text)
 
 
 class StructuredExtraction(TimestampMixin, Base):
