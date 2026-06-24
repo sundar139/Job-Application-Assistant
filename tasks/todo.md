@@ -45,7 +45,9 @@ existing backend workflow. Each item is committed independently after its checks
   - [x] Backend offline banner via health polling (useBackendStatus)
   - [x] Double-submit prevention (ref guard); file upload disabled while uploading
   - [x] Settings save status; JSON editor unsaved-changes prompt on tab switch
-- [ ] Documentation
+- [x] Documentation
+  - [x] docs/desktop_app.md, docs/user_guide.md
+  - [x] README.md + PROJECT_SPEC.md updated (desktop section, corrected not-yet-implemented list)
 
 ## Verification commands
 

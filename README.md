@@ -39,8 +39,30 @@ Local-first assistant for managing job application workflows with document inges
 
 ## Repository Layout
 - `backend/`: FastAPI backend, SQLite models, services, and tests.
+- `apps/desktop/`: Electron + React + TypeScript desktop workspace.
 - `data/eval/fixtures/`: deterministic synthetic fixture corpus.
 - `docs/`: setup and regression documentation.
+
+## Desktop App
+A local-first Windows desktop app (Electron + React + TypeScript + Tailwind) runs the
+full backend workflow without leaving the app: chat sidebar with search and context
+actions, file upload, the extraction → fit → résumé → cover letter → render pipeline
+with low-fit blocking, a JSON artifact editor with validation, a PDF preview, and
+persistent settings. All model work runs through the backend.
+
+```powershell
+cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\apps\desktop"
+npm install
+npm run dev          # Vite + Electron desktop app
+npm run build
+npm run test
+npm run test:e2e
+```
+
+The renderer reads the backend URL from `VITE_BACKEND_URL` (set in
+`apps/desktop/.env`, default `http://127.0.0.1:8000`). See `docs/desktop_app.md` and
+`docs/user_guide.md` for full details, including behavior when no LaTeX compiler is
+installed.
 
 ## Backend Quick Start (Windows PowerShell)
 ```powershell
@@ -84,16 +106,17 @@ cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend
 ```
 
 ## Not Yet Implemented
-- cover letter generation
-- LaTeX rendering
-- PDF generation
-- desktop UI
 - email strategy
-- dashboard features
+- LinkedIn / manual networking tools
+- contact tracking
+- analytics dashboard
 
 ## Documentation
+- Desktop app setup and workflow: `docs/desktop_app.md`
+- End-to-end user guide: `docs/user_guide.md`
 - Structured extraction workflow and endpoint usage: `docs/structured_extraction.md`
 - Fit scoring workflow and endpoint usage: `docs/fit_scoring.md`
 - Resume generation workflow and endpoint usage: `docs/resume_generation.md`
+- LaTeX rendering workflow: `docs/latex_rendering.md`
 - Backend environment setup: `docs/backend_setup.md`
 - Regression notes: `docs/regression_log.md`

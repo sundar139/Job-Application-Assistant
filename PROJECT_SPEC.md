@@ -44,14 +44,30 @@
 	- source-grounded claim checks with deferred renderer-dependent checks
 	- persisted resume content in `resume_contents`
 
+- Desktop support endpoints:
+	- `PATCH /api/chats/{chat_id}` for rename/notes/status updates
+	- `GET/PUT /api/settings` with model defaults sourced from configuration
+	- `GET/POST/DELETE /api/memories`, `/api/notes`, `/api/references`
+	- `GET /api/artifacts/{artifact_id}/download` (path-safe PDF streaming)
+
+## Desktop Application
+- Electron + React + TypeScript + Tailwind workspace under `apps/desktop`.
+- Secure Electron configuration: context isolation on, node integration off, preload
+  bridge only, no remote module, no shell execution from the renderer.
+- Typed API client with file upload, JSON requests, AbortController support, and
+  explicit handling for missing URL, network, 4xx, and 5xx errors.
+- Chat sidebar (search, context actions, info panel), workflow panel (upload +
+  pipeline), artifact panel (JSON editor, validation, PDF preview), and persistent
+  settings.
+- Client-side pipeline state machine with deterministic gating and low-fit blocking.
+- Vitest/RTL unit coverage and Playwright end-to-end coverage against a mocked backend.
+
 ## Planned Expansion
 - Additional generation and validation workflows will be layered on top of the current schema and services.
 - Live-model-assisted extraction remains optional and is not required for deterministic test execution.
 
 ## Explicitly Out Of Scope In Current Implementation
-- cover letter generation
-- LaTeX rendering
-- PDF generation
-- desktop UI
 - email strategy
-- dashboard features
+- LinkedIn / manual networking tools
+- contact tracking
+- analytics dashboard
