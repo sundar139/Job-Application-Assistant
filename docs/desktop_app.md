@@ -153,6 +153,26 @@ status line shows saving / saved / failed. Sections:
 - **PDF Settings** — résumé/cover-letter templates, one-page enforcement, compile
   engine, font size mode, margin mode.
 
+## Strategy workspace
+
+The artifact panel includes a **Strategy** tab. After fit analysis, résumé, and cover
+letter generation, open it and click **Generate strategy** to build the application
+strategy package. The workspace has four sub-tabs:
+
+- **Strategy** — application recommendation, positioning, strengths, risks, submission
+  and follow-up plans, materials checklist, and timeline.
+- **Emails** — the generated email templates with subject character counts, body word
+  counts, bracketed placeholders, copy-to-clipboard, and inline validation warnings. For
+  low-fit roles, apply-oriented emails are blocked and a notice is shown.
+- **Interview prep** — screening, technical, behavioral, project deep-dive, company/role,
+  and risk questions, plus questions to ask and a preparation checklist.
+- **Networking** — manual LinkedIn search queries (copyable), outreach templates, a
+  follow-up timeline, and the contact tracker (add, edit, update status, add notes, set a
+  next follow-up, delete). The UI states clearly that this is manual search only; the app
+  never scrapes or automates LinkedIn. Backend errors are shown cleanly in the workspace.
+
+See `docs/application_strategy.md` and `docs/networking_rules.md` for the full rules.
+
 ## Security model
 
 The app follows secure Electron practices: `contextIsolation: true`,
@@ -162,5 +182,5 @@ ids and any path outside the data directory.
 
 ## Not complete yet
 
-The following are intentionally **not** part of the desktop app yet: email strategy,
-LinkedIn/manual networking tools, contact tracking, and the analytics dashboard.
+The evaluation dashboard and analytics dashboard are intentionally **not** part of the
+desktop app yet.

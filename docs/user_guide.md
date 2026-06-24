@@ -65,7 +65,25 @@ automatically.
 - Use **Settings** for saved memories, notes, references, model selection, and PDF
   options. Settings persist across restarts.
 
+## 9. Build the application strategy
+
+- Open the **Strategy** tab in the artifact panel and click **Generate strategy**.
+- The **Strategy** sub-tab shows the application recommendation, positioning, strengths,
+  risks, submission and follow-up plans, materials checklist, and timeline.
+- The **Emails** sub-tab shows the generated email templates. Each email shows its
+  subject (with character count), greeting, body (with word count), closing, and
+  bracketed placeholders, plus inline validation warnings. Use **Copy email** to copy the
+  full text.
+- The **Interview prep** sub-tab lists screening, technical, behavioral, project
+  deep-dive, company/role, and risk questions, plus questions to ask and a checklist.
+- The **Networking** sub-tab shows manual LinkedIn search queries (copyable), outreach
+  templates, a follow-up timeline, and the contact tracker. This is manual search only —
+  the app never scrapes or automates LinkedIn.
+- For low-fit roles, apply-oriented emails are blocked and a gap-closing strategy is shown
+  instead.
+
+See `docs/application_strategy.md` and `docs/networking_rules.md` for the full rules.
+
 ## Not complete yet
 
-Email strategy, LinkedIn/manual networking tools, contact tracking, and the analytics
-dashboard are not implemented yet.
+The evaluation dashboard and analytics dashboard are not implemented yet.

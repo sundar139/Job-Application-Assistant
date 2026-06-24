@@ -66,8 +66,20 @@
 - Additional generation and validation workflows will be layered on top of the current schema and services.
 - Live-model-assisted extraction remains optional and is not required for deterministic test execution.
 
+## Application Strategy and Networking
+- Source-grounded strategy package gated by fit score band: application strategy,
+  interview preparation, grounded emails, and networking strategy.
+- Eight email types with deterministic generation and strict validation (subject ≤ 50
+  chars, body 100–300 words, bracketed placeholders, greeting and closing, selected-project
+  and company/title consistency, no unsupported claims).
+- Low-fit roles produce only gap-closing and learning-oriented guidance; apply-oriented
+  emails and recommendations are blocked.
+- Manual LinkedIn search guidance only: no scraping, automation, bots, crawlers, or HTTP
+  requests to linkedin.com. Enforced by static-scan and renderer regression tests.
+- Local contact tracker with status lifecycle, notes, follow-up dates, and contact events.
+- Strategy/networking REST endpoints and a desktop Strategy workspace.
+- See `docs/application_strategy.md` and `docs/networking_rules.md`.
+
 ## Explicitly Out Of Scope In Current Implementation
-- email strategy
-- LinkedIn / manual networking tools
-- contact tracking
+- evaluation dashboard
 - analytics dashboard

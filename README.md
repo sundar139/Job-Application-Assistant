@@ -105,13 +105,26 @@ cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend
 .\.venv\Scripts\python.exe -m compileall app
 ```
 
+## Application Strategy and Networking
+- Source-grounded application strategy package: positioning, submission plan, follow-up
+  plan, materials checklist, timeline, and warnings, gated by fit score band.
+- Eight grounded email types with strict validation (subject ≤ 50 chars, body 100–300
+  words, bracketed placeholders, greeting and closing required, selected-project and
+  company/title consistency, no unsupported claims).
+- Interview preparation grounded in job responsibilities, selected projects, experience,
+  and fit gaps.
+- Manual LinkedIn search query generation only — no scraping, automation, bots, crawlers,
+  or HTTP requests to linkedin.com.
+- Networking strategy, outreach templates, follow-up timeline, and a local contact tracker.
+- Low-fit roles never produce apply-oriented recommendations or submission emails.
+
 ## Not Yet Implemented
-- email strategy
-- LinkedIn / manual networking tools
-- contact tracking
+- evaluation dashboard
 - analytics dashboard
 
 ## Documentation
+- Application strategy workflow: `docs/application_strategy.md`
+- Networking rules and contact tracking: `docs/networking_rules.md`
 - Desktop app setup and workflow: `docs/desktop_app.md`
 - End-to-end user guide: `docs/user_guide.md`
 - Structured extraction workflow and endpoint usage: `docs/structured_extraction.md`
