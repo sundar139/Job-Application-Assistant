@@ -334,6 +334,13 @@ export async function installBackendMock(page: Page, options: MockOptions = {}):
       return method === "GET" ? json(route, []) : json(route, { id: nextId("item") }, 201);
     }
 
+    if (/\/claim-risks$/.test(path) && method === "GET") {
+      return json(route, []);
+    }
+    if (/\/evidence-traces$/.test(path) && method === "GET") {
+      return json(route, []);
+    }
+
     if (/\/strategy\/generate$/.test(path) && method === "POST") {
       return json(route, {
         blocked: false,

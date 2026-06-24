@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useArtifactInsights } from "../../hooks/useArtifactInsights";
 import { useArtifacts } from "../../hooks/useArtifacts";
 import { useChatStore } from "../../stores/chatStore";
 import { useWorkflowStore } from "../../stores/workflowStore";
@@ -25,6 +26,7 @@ export function ArtifactPanel(): JSX.Element {
   const selectedChatId = useChatStore((state) => state.selectedChatId);
   const fitReport = useWorkflowStore((state) => state.fitReport);
   const artifacts = useArtifacts(selectedChatId);
+  const insights = useArtifactInsights(selectedChatId);
   const [active, setActive] = useState<ArtifactTabId>("fit");
   const [editorDirty, setEditorDirty] = useState(false);
 
@@ -96,6 +98,9 @@ export function ArtifactPanel(): JSX.Element {
             emptyMessage="No résumé generated yet."
             onSave={artifacts.saveResume}
             onDirtyChange={setEditorDirty}
+            evidenceTraces={insights.resumeTraces}
+            onRevalidate={() => void insights.revalidate()}
+            revalidating={insights.loading}
           />
         ) : null}
 
@@ -106,13 +111,19 @@ export function ArtifactPanel(): JSX.Element {
             emptyMessage="No cover letter generated yet."
             onSave={artifacts.saveCoverLetter}
             onDirtyChange={setEditorDirty}
+            evidenceTraces={insights.coverLetterTraces}
+            onRevalidate={() => void insights.revalidate()}
+            revalidating={insights.loading}
           />
         ) : null}
 
         {active === "rendering" ? <PdfPreview artifact={artifacts.latestArtifact} /> : null}
 
         {active === "validation" ? (
-          <ValidationWarnings warnings={artifacts.validationWarnings} />
+          <ValidationWarnings
+            warnings={artifacts.validationWarnings}
+            claimRisks={insights.claimRisks}
+          />
         ) : null}
 
         {active === "strategy" ? <StrategyWorkspace chatId={selectedChatId} /> : null}

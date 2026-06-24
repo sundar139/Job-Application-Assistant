@@ -10,11 +10,19 @@ export type DashboardFilter = {
   stage?: string | null;
 };
 
+export type ClaimEvidenceSource = {
+  source_kind?: string;
+  field_name?: string;
+  source_value?: string;
+  source_filename?: string | null;
+};
+
 export type ClaimRisk = {
   claim_text: string;
   risk_level: "low" | "medium" | "high";
   reason: string;
   recommended_fix: string | null;
+  evidence_sources?: ClaimEvidenceSource[];
   source_field: string | null;
   artifact_type: string;
   chat_id: string | null;
