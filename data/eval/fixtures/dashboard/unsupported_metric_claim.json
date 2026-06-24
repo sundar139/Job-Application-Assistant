@@ -1,0 +1,7 @@
+{
+  "claim_text": "Reduced inference latency by 47% across production services.",
+  "sources": [
+    "Claims Triage Copilot built with FastAPI and RAG to triage insurance claims.",
+    "Contract Intelligence Assistant parses contracts with LangChain."
+  ]
+}

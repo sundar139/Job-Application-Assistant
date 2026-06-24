@@ -1,0 +1,7 @@
+{
+  "claim_text": "Built Claims Triage Copilot using FastAPI and RAG.",
+  "sources": [
+    "Claims Triage Copilot: built with FastAPI and RAG to triage insurance claims at scale.",
+    "FastAPI RAG LangChain Docker"
+  ]
+}
