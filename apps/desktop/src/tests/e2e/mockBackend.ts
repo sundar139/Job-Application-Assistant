@@ -188,6 +188,125 @@ export async function installBackendMock(page: Page, options: MockOptions = {}):
 
   const contacts: Array<Record<string, unknown>> = [];
 
+  const QUALITY_METRIC_NAMES = [
+    "jd_parsing_accuracy",
+    "profile_extraction_accuracy",
+    "fit_score_consistency",
+    "unsupported_claim_rate",
+    "hallucination_rate",
+    "resume_compile_success_rate",
+    "cover_letter_compile_success_rate",
+    "one_page_success_rate",
+    "ats_keyword_coverage",
+    "project_selection_relevance",
+    "user_edit_rate",
+    "time_to_generate_application_package",
+    "validation_warning_frequency",
+    "latex_compile_error_frequency",
+    "cross_document_consistency_score",
+  ];
+
+  const qualityMetrics: Record<string, unknown> = {};
+  for (const name of QUALITY_METRIC_NAMES) {
+    const unavailable = name === "fit_score_consistency";
+    qualityMetrics[name] = {
+      name,
+      value: unavailable ? null : 80,
+      unit: "percent",
+      sample_size: unavailable ? 0 : 5,
+      available: !unavailable,
+      warning: unavailable ? "Needs more pipeline runs" : null,
+    };
+  }
+
+  const sampleClaimRisk = {
+    claim_text: "Reduced inference latency by 47% across production services.",
+    risk_level: "high",
+    reason: "Unsupported metric '47%'",
+    recommended_fix: "Remove the unsupported metric or cite supporting evidence.",
+    evidence_sources: [],
+    source_field: "projects[0].bullets[0]",
+    artifact_type: "resume_bullet",
+    chat_id: chats[0]?.id ?? null,
+  };
+
+  const sampleEvidenceTrace = {
+    artifact_id: null,
+    chat_id: chats[0]?.id ?? null,
+    artifact_type: "project_bullet",
+    field_path: "projects[0].bullets[0]",
+    generated_text: "Built retrieval augmented generation endpoints.",
+    sources: [
+      {
+        source_filename: "Projects.md",
+        source_kind: "projects",
+        source_section: "source_descriptions",
+        evidence_text: "Built retrieval augmented generation endpoints.",
+        character_start: null,
+        character_end: null,
+      },
+    ],
+    risk_level: null,
+    warning: null,
+  };
+
+  const dashboardSnapshot = {
+    generated_at: "2026-06-24T00:00:00Z",
+    filters: {},
+    metric_summaries: [
+      {
+        metric_name: "resume_compile",
+        stage: "latex_rendering",
+        count: 2,
+        value: 1,
+        unit: "bool",
+        success_count: 1,
+        warning_count: 0,
+        failed_count: 1,
+        warnings: [],
+      },
+    ],
+    quality_metrics: qualityMetrics,
+    claim_risks: [sampleClaimRisk],
+    evidence_traces: [sampleEvidenceTrace],
+    application_history: {
+      total_chats: 1,
+      total_applications: 0,
+      status_counts: { draft: 1 },
+      score_band_counts: [{ score_band: "good_fit", count: 1 }],
+      items: [
+        {
+          chat_id: chats[0]?.id ?? "chat",
+          company: "Pond & Company",
+          job_title: "AI Engineer",
+          status: "draft",
+          overall_score: 80,
+          score_band: "good_fit",
+          generated_artifact_count: 2,
+          created_at: "2026-06-24T00:00:00Z",
+        },
+      ],
+    },
+    regression_log_summary: {
+      total_entries: 1,
+      complete_entries: 1,
+      entries: [
+        {
+          title: "A documented regression",
+          mistake: "Something broke.",
+          root_cause: "A wiring mistake.",
+          fix: "Rewired and tested.",
+          regression: "Added a regression test.",
+          lesson: "Wire carefully.",
+          prevention: "Review after refactors.",
+          is_complete: true,
+        },
+      ],
+      warnings: [],
+    },
+    warnings: ["fit_score_consistency: Not enough data"],
+  };
+
   const fitReport = {
     overall_score: score,
     score_band: generationAllowed ? "good_fit" : "low_fit",
@@ -334,11 +453,26 @@ export async function installBackendMock(page: Page, options: MockOptions = {}):
       return method === "GET" ? json(route, []) : json(route, { id: nextId("item") }, 201);
     }
 
-    if (/\/claim-risks$/.test(path) && method === "GET") {
-      return json(route, []);
+    if (path === "/api/dashboard/summary" && method === "GET") {
+      return json(route, dashboardSnapshot);
     }
-    if (/\/evidence-traces$/.test(path) && method === "GET") {
-      return json(route, []);
+    if (path === "/api/dashboard/quality" && method === "GET") {
+      return json(route, qualityMetrics);
+    }
+    if (path === "/api/dashboard/claim-risks" && method === "GET") {
+      return json(route, [sampleClaimRisk]);
+    }
+    if (path === "/api/dashboard/regression-log" && method === "GET") {
+      return json(route, dashboardSnapshot.regression_log_summary);
+    }
+    if (path === "/api/metrics/summary" && method === "GET") {
+      return json(route, dashboardSnapshot.metric_summaries);
+    }
+    if (/\/chats\/[^/]+\/claim-risks$/.test(path) && method === "GET") {
+      return json(route, [sampleClaimRisk]);
+    }
+    if (/\/chats\/[^/]+\/evidence-traces$/.test(path) && method === "GET") {
+      return json(route, [sampleEvidenceTrace]);
     }
 
     if (/\/strategy\/generate$/.test(path) && method === "POST") {
