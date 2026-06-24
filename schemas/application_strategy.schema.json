@@ -1,0 +1,141 @@
+{
+  "$defs": {
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "fit_summary": {
+      "minLength": 1,
+      "title": "Fit Summary",
+      "type": "string"
+    },
+    "application_recommendation": {
+      "pattern": "^(do_not_apply_upskill_first|selective_application|apply|apply_with_networking)$",
+      "title": "Application Recommendation",
+      "type": "string"
+    },
+    "positioning_statement": {
+      "minLength": 1,
+      "title": "Positioning Statement",
+      "type": "string"
+    },
+    "strengths_to_emphasize": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Strengths To Emphasize",
+      "type": "array"
+    },
+    "risks_and_gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Risks And Gaps",
+      "type": "array"
+    },
+    "submission_plan": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Submission Plan",
+      "type": "array"
+    },
+    "follow_up_plan": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Follow Up Plan",
+      "type": "array"
+    },
+    "networking_plan_summary": {
+      "minLength": 1,
+      "title": "Networking Plan Summary",
+      "type": "string"
+    },
+    "materials_checklist": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Materials Checklist",
+      "type": "array"
+    },
+    "timeline": {
+      "minLength": 1,
+      "title": "Timeline",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "evidence_sources": {
+      "items": {
+        "$ref": "#/$defs/ResumeEvidenceSource"
+      },
+      "title": "Evidence Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "fit_summary",
+    "application_recommendation",
+    "positioning_statement",
+    "networking_plan_summary",
+    "timeline"
+  ],
+  "title": "ApplicationStrategy",
+  "type": "object"
+}

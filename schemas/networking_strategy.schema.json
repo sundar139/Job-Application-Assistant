@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "FollowUpStep": {
+      "additionalProperties": false,
+      "properties": {
+        "timing": {
+          "minLength": 1,
+          "title": "Timing",
+          "type": "string"
+        },
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "timing",
+        "action"
+      ],
+      "title": "FollowUpStep",
+      "type": "object"
+    },
+    "LinkedinQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "category",
+        "rationale"
+      ],
+      "title": "LinkedinQuery",
+      "type": "object"
+    },
+    "NetworkingMessageTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "template_type": {
+          "minLength": 1,
+          "title": "Template Type",
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "body": {
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_type",
+        "body"
+      ],
+      "title": "NetworkingMessageTemplate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "company_name": {
+      "minLength": 1,
+      "title": "Company Name",
+      "type": "string"
+    },
+    "job_title": {
+      "minLength": 1,
+      "title": "Job Title",
+      "type": "string"
+    },
+    "who_to_search_for": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Who To Search For",
+      "type": "array"
+    },
+    "search_queries": {
+      "items": {
+        "$ref": "#/$defs/LinkedinQuery"
+      },
+      "title": "Search Queries",
+      "type": "array"
+    },
+    "priority_order": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Priority Order",
+      "type": "array"
+    },
+    "message_templates": {
+      "items": {
+        "$ref": "#/$defs/NetworkingMessageTemplate"
+      },
+      "title": "Message Templates",
+      "type": "array"
+    },
+    "follow_up_timeline": {
+      "items": {
+        "$ref": "#/$defs/FollowUpStep"
+      },
+      "title": "Follow Up Timeline",
+      "type": "array"
+    },
+    "contact_tracking_checklist": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contact Tracking Checklist",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated At"
+    }
+  },
+  "required": [
+    "company_name",
+    "job_title"
+  ],
+  "title": "NetworkingStrategy",
+  "type": "object"
+}

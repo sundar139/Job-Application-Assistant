@@ -1,0 +1,257 @@
+{
+  "$defs": {
+    "EmailValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "EmailValidationCheck",
+      "type": "object"
+    },
+    "EmailValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "is_valid": {
+          "title": "Is Valid",
+          "type": "boolean"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/EmailValidationCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "is_valid"
+      ],
+      "title": "EmailValidationResult",
+      "type": "object"
+    },
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "email_type": {
+      "pattern": "^(application_submission|recruiter_follow_up|networking|referral_request|alumni_outreach|hiring_manager_outreach|interview_thank_you|application_status_follow_up)$",
+      "title": "Email Type",
+      "type": "string"
+    },
+    "subject": {
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+    },
+    "greeting": {
+      "minLength": 1,
+      "title": "Greeting",
+      "type": "string"
+    },
+    "body": {
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+    },
+    "closing": {
+      "minLength": 1,
+      "title": "Closing",
+      "type": "string"
+    },
+    "placeholders": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Placeholders",
+      "type": "array"
+    },
+    "company_name": {
+      "minLength": 1,
+      "title": "Company Name",
+      "type": "string"
+    },
+    "job_title": {
+      "minLength": 1,
+      "title": "Job Title",
+      "type": "string"
+    },
+    "selected_project_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected Project Names",
+      "type": "array"
+    },
+    "evidence_sources": {
+      "items": {
+        "$ref": "#/$defs/ResumeEvidenceSource"
+      },
+      "title": "Evidence Sources",
+      "type": "array"
+    },
+    "validation_result": {
+      "$ref": "#/$defs/EmailValidationResult"
+    },
+    "word_count": {
+      "minimum": 0,
+      "title": "Word Count",
+      "type": "integer"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated At"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "fit_report_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fit Report Id"
+    },
+    "resume_content_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resume Content Id"
+    },
+    "cover_letter_content_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cover Letter Content Id"
+    }
+  },
+  "required": [
+    "email_type",
+    "subject",
+    "greeting",
+    "body",
+    "closing",
+    "company_name",
+    "job_title",
+    "validation_result",
+    "word_count"
+  ],
+  "title": "EmailContent",
+  "type": "object"
+}

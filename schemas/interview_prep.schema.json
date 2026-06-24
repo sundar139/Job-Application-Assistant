@@ -1,0 +1,70 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "likely_screening_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Likely Screening Questions",
+      "type": "array"
+    },
+    "technical_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Technical Questions",
+      "type": "array"
+    },
+    "behavioral_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Behavioral Questions",
+      "type": "array"
+    },
+    "project_deep_dive_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Project Deep Dive Questions",
+      "type": "array"
+    },
+    "company_role_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Company Role Questions",
+      "type": "array"
+    },
+    "answer_talking_points": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Answer Talking Points",
+      "type": "array"
+    },
+    "risk_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Risk Questions",
+      "type": "array"
+    },
+    "questions_to_ask_interviewer": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Questions To Ask Interviewer",
+      "type": "array"
+    },
+    "preparation_checklist": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preparation Checklist",
+      "type": "array"
+    }
+  },
+  "title": "InterviewPrep",
+  "type": "object"
+}

@@ -1,0 +1,719 @@
+{
+  "$defs": {
+    "ApplicationStrategy": {
+      "additionalProperties": false,
+      "properties": {
+        "fit_summary": {
+          "minLength": 1,
+          "title": "Fit Summary",
+          "type": "string"
+        },
+        "application_recommendation": {
+          "pattern": "^(do_not_apply_upskill_first|selective_application|apply|apply_with_networking)$",
+          "title": "Application Recommendation",
+          "type": "string"
+        },
+        "positioning_statement": {
+          "minLength": 1,
+          "title": "Positioning Statement",
+          "type": "string"
+        },
+        "strengths_to_emphasize": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Strengths To Emphasize",
+          "type": "array"
+        },
+        "risks_and_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks And Gaps",
+          "type": "array"
+        },
+        "submission_plan": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Submission Plan",
+          "type": "array"
+        },
+        "follow_up_plan": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Follow Up Plan",
+          "type": "array"
+        },
+        "networking_plan_summary": {
+          "minLength": 1,
+          "title": "Networking Plan Summary",
+          "type": "string"
+        },
+        "materials_checklist": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Materials Checklist",
+          "type": "array"
+        },
+        "timeline": {
+          "minLength": 1,
+          "title": "Timeline",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fit_summary",
+        "application_recommendation",
+        "positioning_statement",
+        "networking_plan_summary",
+        "timeline"
+      ],
+      "title": "ApplicationStrategy",
+      "type": "object"
+    },
+    "EmailContent": {
+      "additionalProperties": false,
+      "properties": {
+        "email_type": {
+          "pattern": "^(application_submission|recruiter_follow_up|networking|referral_request|alumni_outreach|hiring_manager_outreach|interview_thank_you|application_status_follow_up)$",
+          "title": "Email Type",
+          "type": "string"
+        },
+        "subject": {
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "greeting": {
+          "minLength": 1,
+          "title": "Greeting",
+          "type": "string"
+        },
+        "body": {
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "closing": {
+          "minLength": 1,
+          "title": "Closing",
+          "type": "string"
+        },
+        "placeholders": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Placeholders",
+          "type": "array"
+        },
+        "company_name": {
+          "minLength": 1,
+          "title": "Company Name",
+          "type": "string"
+        },
+        "job_title": {
+          "minLength": 1,
+          "title": "Job Title",
+          "type": "string"
+        },
+        "selected_project_names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Selected Project Names",
+          "type": "array"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        },
+        "validation_result": {
+          "$ref": "#/$defs/EmailValidationResult"
+        },
+        "word_count": {
+          "minimum": 0,
+          "title": "Word Count",
+          "type": "integer"
+        },
+        "generated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generated At"
+        },
+        "chat_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chat Id"
+        },
+        "fit_report_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fit Report Id"
+        },
+        "resume_content_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resume Content Id"
+        },
+        "cover_letter_content_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cover Letter Content Id"
+        }
+      },
+      "required": [
+        "email_type",
+        "subject",
+        "greeting",
+        "body",
+        "closing",
+        "company_name",
+        "job_title",
+        "validation_result",
+        "word_count"
+      ],
+      "title": "EmailContent",
+      "type": "object"
+    },
+    "EmailValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|fail|warning)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "risk_level",
+        "message"
+      ],
+      "title": "EmailValidationCheck",
+      "type": "object"
+    },
+    "EmailValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "is_valid": {
+          "title": "Is Valid",
+          "type": "boolean"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/EmailValidationCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "is_valid"
+      ],
+      "title": "EmailValidationResult",
+      "type": "object"
+    },
+    "FollowUpStep": {
+      "additionalProperties": false,
+      "properties": {
+        "timing": {
+          "minLength": 1,
+          "title": "Timing",
+          "type": "string"
+        },
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "timing",
+        "action"
+      ],
+      "title": "FollowUpStep",
+      "type": "object"
+    },
+    "InterviewPrep": {
+      "additionalProperties": false,
+      "properties": {
+        "likely_screening_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Likely Screening Questions",
+          "type": "array"
+        },
+        "technical_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Technical Questions",
+          "type": "array"
+        },
+        "behavioral_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Behavioral Questions",
+          "type": "array"
+        },
+        "project_deep_dive_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Project Deep Dive Questions",
+          "type": "array"
+        },
+        "company_role_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Company Role Questions",
+          "type": "array"
+        },
+        "answer_talking_points": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Answer Talking Points",
+          "type": "array"
+        },
+        "risk_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Questions",
+          "type": "array"
+        },
+        "questions_to_ask_interviewer": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Questions To Ask Interviewer",
+          "type": "array"
+        },
+        "preparation_checklist": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Preparation Checklist",
+          "type": "array"
+        }
+      },
+      "title": "InterviewPrep",
+      "type": "object"
+    },
+    "LinkedinQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "category",
+        "rationale"
+      ],
+      "title": "LinkedinQuery",
+      "type": "object"
+    },
+    "NetworkingMessageTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "template_type": {
+          "minLength": 1,
+          "title": "Template Type",
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "body": {
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_type",
+        "body"
+      ],
+      "title": "NetworkingMessageTemplate",
+      "type": "object"
+    },
+    "NetworkingStrategy": {
+      "additionalProperties": false,
+      "properties": {
+        "company_name": {
+          "minLength": 1,
+          "title": "Company Name",
+          "type": "string"
+        },
+        "job_title": {
+          "minLength": 1,
+          "title": "Job Title",
+          "type": "string"
+        },
+        "who_to_search_for": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Who To Search For",
+          "type": "array"
+        },
+        "search_queries": {
+          "items": {
+            "$ref": "#/$defs/LinkedinQuery"
+          },
+          "title": "Search Queries",
+          "type": "array"
+        },
+        "priority_order": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Priority Order",
+          "type": "array"
+        },
+        "message_templates": {
+          "items": {
+            "$ref": "#/$defs/NetworkingMessageTemplate"
+          },
+          "title": "Message Templates",
+          "type": "array"
+        },
+        "follow_up_timeline": {
+          "items": {
+            "$ref": "#/$defs/FollowUpStep"
+          },
+          "title": "Follow Up Timeline",
+          "type": "array"
+        },
+        "contact_tracking_checklist": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contact Tracking Checklist",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "chat_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chat Id"
+        },
+        "generated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generated At"
+        }
+      },
+      "required": [
+        "company_name",
+        "job_title"
+      ],
+      "title": "NetworkingStrategy",
+      "type": "object"
+    },
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "company_name": {
+      "minLength": 1,
+      "title": "Company Name",
+      "type": "string"
+    },
+    "job_title": {
+      "minLength": 1,
+      "title": "Job Title",
+      "type": "string"
+    },
+    "overall_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Overall Score",
+      "type": "number"
+    },
+    "score_band": {
+      "pattern": "^(low_fit|borderline_fit|good_fit|strong_fit)$",
+      "title": "Score Band",
+      "type": "string"
+    },
+    "selected_project_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected Project Names",
+      "type": "array"
+    },
+    "application_strategy": {
+      "$ref": "#/$defs/ApplicationStrategy"
+    },
+    "interview_prep": {
+      "$ref": "#/$defs/InterviewPrep"
+    },
+    "emails": {
+      "items": {
+        "$ref": "#/$defs/EmailContent"
+      },
+      "title": "Emails",
+      "type": "array"
+    },
+    "networking_strategy": {
+      "$ref": "#/$defs/NetworkingStrategy"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "fit_report_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fit Report Id"
+    },
+    "resume_content_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resume Content Id"
+    },
+    "cover_letter_content_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cover Letter Content Id"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated At"
+    }
+  },
+  "required": [
+    "company_name",
+    "job_title",
+    "overall_score",
+    "score_band",
+    "application_strategy",
+    "interview_prep",
+    "networking_strategy"
+  ],
+  "title": "StrategyPackage",
+  "type": "object"
+}
