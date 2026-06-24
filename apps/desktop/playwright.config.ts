@@ -8,7 +8,8 @@ export default defineConfig({
     headless: true,
   },
   webServer: {
-    command: "npm.cmd run dev",
+    // Web-only Vite server (no Electron) so renderer E2E runs headless and stable.
+    command: "npm.cmd run dev:web",
     url: "http://127.0.0.1:5173",
     reuseExistingServer: true,
     timeout: 120_000,

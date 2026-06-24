@@ -19,11 +19,23 @@ export function ChatContextMenu({ open, x, y, onClose, onRename, onDelete, onSha
       return;
     }
     const close = () => onClose();
-    window.addEventListener("click", close);
-    window.addEventListener("contextmenu", close);
+    // Attach on the next tick so the same gesture that opened the menu does not
+    // immediately close it (the opening contextmenu/click still propagates).
+    const timer = window.setTimeout(() => {
+      window.addEventListener("click", close);
+      window.addEventListener("contextmenu", close);
+    }, 0);
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener("click", close);
       window.removeEventListener("contextmenu", close);
+      window.removeEventListener("keydown", closeOnEscape);
     };
   }, [onClose, open]);
 

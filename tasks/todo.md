@@ -36,7 +36,10 @@ existing backend workflow. Each item is committed independently after its checks
   - [x] MainPanel consumes the derived pipeline for disabled state and reasons
   - [x] Extraction syncs chat title to "Company – Job Title" via PATCH
   - [x] Info panel shows generated files + selected projects from stores
-- [ ] E2E + regression coverage
+- [x] E2E + regression coverage
+  - [x] Playwright specs (renderer + mocked backend, no Electron): sidebar, settingsPersistence, artifactPanel, desktopWorkflow
+  - [x] Web-only dev:web server bound to 127.0.0.1 for stable headless runs
+  - [x] 11 e2e passing incl. full mocked new-chat→preview workflow + low-fit block
 - [ ] Accessibility, polish, reliability pass
 - [ ] Documentation
 

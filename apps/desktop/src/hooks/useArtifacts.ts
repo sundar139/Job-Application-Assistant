@@ -89,12 +89,23 @@ export function useArtifacts(chatId: string | null) {
     [renderingArtifacts],
   );
 
+  // The most recent résumé render (regardless of PDF success) so the preview can
+  // show either the PDF or a clean "compiler missing" explanation.
+  const latestArtifact = useMemo(
+    () =>
+      renderingArtifacts.find((result) => result.artifact.artifact_type === "resume") ??
+      renderingArtifacts[0] ??
+      null,
+    [renderingArtifacts],
+  );
+
   return {
     resumeContent,
     coverLetterContent,
     renderingArtifacts,
     validationWarnings,
     latestPdfArtifact,
+    latestArtifact,
     loading,
     error,
     refresh,

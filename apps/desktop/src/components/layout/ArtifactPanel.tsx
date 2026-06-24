@@ -91,7 +91,7 @@ export function ArtifactPanel(): JSX.Element {
           />
         ) : null}
 
-        {active === "rendering" ? <PdfPreview artifact={artifacts.latestPdfArtifact} /> : null}
+        {active === "rendering" ? <PdfPreview artifact={artifacts.latestArtifact} /> : null}
 
         {active === "validation" ? (
           <ValidationWarnings warnings={artifacts.validationWarnings} />
