@@ -1,15 +1,32 @@
 import { useCallback, useEffect, useMemo } from "react";
 
+import { derivePipeline } from "../lib/pipeline";
 import { describeApiError } from "../services/apiClient";
-import { createMessage, listMessages } from "../services/chatApi";
+import { createMessage, listMessages, updateChat } from "../services/chatApi";
 import { generateCoverLetterForChat } from "../services/coverLetterApi";
 import { uploadDocument } from "../services/documentApi";
 import { runExtraction } from "../services/extractionApi";
 import { runFitAnalysis } from "../services/fitApi";
 import { renderApplication } from "../services/renderingApi";
 import { generateResumeForChat } from "../services/resumeApi";
+import { useChatStore } from "../stores/chatStore";
 import { useWorkflowStore } from "../stores/workflowStore";
 import type { DocumentKind, PipelineStageId, UploadedFile } from "../types/workflow";
+
+function readJobDescriptionIdentity(
+  jobDescription: unknown,
+): { company_name: string | null; job_title: string | null } | null {
+  if (!jobDescription || typeof jobDescription !== "object") {
+    return null;
+  }
+  const record = jobDescription as Record<string, unknown>;
+  const company = typeof record.company_name === "string" ? record.company_name : null;
+  const title = typeof record.job_title === "string" ? record.job_title : null;
+  if (!company && !title) {
+    return null;
+  }
+  return { company_name: company, job_title: title };
+}
 
 let localIdCounter = 0;
 function nextLocalId(): string {
@@ -160,6 +177,17 @@ export function useWorkflow(chatId: string | null) {
           }
         });
         setStage("extraction", "success");
+
+        // Update the chat title to "Company – Job Title" once the JD is parsed.
+        const identity = readJobDescriptionIdentity(result.job_description);
+        if (identity) {
+          try {
+            const updatedChat = await updateChat(chatId as string, identity);
+            useChatStore.getState().upsertChat(updatedChat);
+          } catch {
+            // Title sync is best-effort; the extraction result still stands.
+          }
+        }
       }),
     [chatId, files, runStage, setExtraction, setStage, updateFile],
   );
@@ -236,6 +264,17 @@ export function useWorkflow(chatId: string | null) {
   const coverLetterAllowed = fitReport?.cover_letter_generation_allowed ?? false;
   const lowFit = fitReport ? fitReport.overall_score < 60 : false;
 
+  const pipeline = useMemo(
+    () =>
+      derivePipeline({
+        hasJobDescription,
+        hasExtraction: extraction !== null,
+        fitReport,
+        stages,
+      }),
+    [extraction, fitReport, hasJobDescription, stages],
+  );
+
   return {
     files,
     messages,
@@ -247,6 +286,7 @@ export function useWorkflow(chatId: string | null) {
     generationAllowed,
     coverLetterAllowed,
     lowFit,
+    pipeline,
     uploadFiles,
     saveTextAsJobDescription,
     sendMessage,

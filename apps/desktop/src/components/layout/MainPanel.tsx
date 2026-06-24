@@ -2,6 +2,7 @@ import { useMemo } from "react";
 
 import { useWorkflow } from "../../hooks/useWorkflow";
 import { useChatStore } from "../../stores/chatStore";
+import type { StageState } from "../../types/workflow";
 import type { PipelineStageAction } from "../chat/PipelineProgress";
 import { MessageComposer } from "../chat/MessageComposer";
 import { MessageThread } from "../chat/MessageThread";
@@ -19,14 +20,24 @@ export function MainPanel(): JSX.Element {
 
   const workflow = useWorkflow(selectedChatId);
 
-  const stageActions: PipelineStageAction[] = useMemo(
-    () => [
+  const stageActions: PipelineStageAction[] = useMemo(() => {
+    const { pipeline, stages } = workflow;
+    const withReason = (id: keyof typeof stages): StageState => {
+      const view = pipeline[id];
+      // Surface a blocked/prerequisite reason on otherwise-idle stages.
+      if (stages[id].message === null && !view.canRun && view.reason && stages[id].status === "pending") {
+        return { status: stages[id].status, message: view.reason };
+      }
+      return stages[id];
+    };
+
+    return [
       {
         id: "extraction",
         label: "Structured extraction",
         actionLabel: "Run extraction",
-        state: workflow.stages.extraction,
-        disabled: !workflow.hasJobDescription,
+        state: withReason("extraction"),
+        disabled: !pipeline.extraction.canRun,
         onRun: () => {
           void workflow.runExtractionStage();
         },
@@ -35,8 +46,8 @@ export function MainPanel(): JSX.Element {
         id: "fit",
         label: "Fit analysis",
         actionLabel: "Run fit analysis",
-        state: workflow.stages.fit,
-        disabled: !workflow.extraction,
+        state: withReason("fit"),
+        disabled: !pipeline.fit.canRun,
         onRun: () => {
           void workflow.runFitStage();
         },
@@ -45,8 +56,8 @@ export function MainPanel(): JSX.Element {
         id: "resume",
         label: "Résumé generation",
         actionLabel: "Generate résumé",
-        state: workflow.stages.resume,
-        disabled: !workflow.generationAllowed,
+        state: withReason("resume"),
+        disabled: !pipeline.resume.canRun,
         onRun: () => {
           void workflow.generateResumeStage();
         },
@@ -55,8 +66,8 @@ export function MainPanel(): JSX.Element {
         id: "cover_letter",
         label: "Cover letter generation",
         actionLabel: "Generate cover letter",
-        state: workflow.stages.cover_letter,
-        disabled: !workflow.coverLetterAllowed,
+        state: withReason("cover_letter"),
+        disabled: !pipeline.cover_letter.canRun,
         onRun: () => {
           void workflow.generateCoverLetterStage();
         },
@@ -65,15 +76,14 @@ export function MainPanel(): JSX.Element {
         id: "render",
         label: "Render application documents",
         actionLabel: "Render documents",
-        state: workflow.stages.render,
-        disabled: !workflow.generationAllowed,
+        state: withReason("render"),
+        disabled: !pipeline.render.canRun,
         onRun: () => {
           void workflow.renderStage();
         },
       },
-    ],
-    [workflow],
-  );
+    ];
+  }, [workflow]);
 
   if (!selectedChatId) {
     return (

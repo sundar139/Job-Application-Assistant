@@ -31,7 +31,11 @@ existing backend workflow. Each item is committed independently after its checks
   - [x] ValidationWarnings + PdfPreview (handles available + compiler-missing)
   - [x] Backend GET /api/artifacts/{id}/download (path-safe), useArtifacts + artifactStore
   - [x] Chat info panel moved into a modal opened by the Info action
-- [ ] Workflow orchestration state machine
+- [x] Workflow orchestration state machine
+  - [x] Pure derivePipeline() state machine; deterministic gating + prerequisite reasons
+  - [x] MainPanel consumes the derived pipeline for disabled state and reasons
+  - [x] Extraction syncs chat title to "Company – Job Title" via PATCH
+  - [x] Info panel shows generated files + selected projects from stores
 - [ ] E2E + regression coverage
 - [ ] Accessibility, polish, reliability pass
 - [ ] Documentation

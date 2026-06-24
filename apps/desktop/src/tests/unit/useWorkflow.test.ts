@@ -5,6 +5,7 @@ const uploadDocument = vi.fn();
 const runExtraction = vi.fn();
 const runFitAnalysis = vi.fn();
 const listMessages = vi.fn();
+const updateChat = vi.fn();
 
 vi.mock("../../services/documentApi", () => ({
   uploadDocument: (...args: unknown[]) => uploadDocument(...args),
@@ -19,12 +20,14 @@ vi.mock("../../services/fitApi", () => ({
 vi.mock("../../services/chatApi", () => ({
   listMessages: (...args: unknown[]) => listMessages(...args),
   createMessage: vi.fn(),
+  updateChat: (...args: unknown[]) => updateChat(...args),
 }));
 vi.mock("../../services/resumeApi", () => ({ generateResumeForChat: vi.fn() }));
 vi.mock("../../services/coverLetterApi", () => ({ generateCoverLetterForChat: vi.fn() }));
 vi.mock("../../services/renderingApi", () => ({ renderApplication: vi.fn() }));
 
 import { useWorkflow } from "../../hooks/useWorkflow";
+import { useChatStore } from "../../stores/chatStore";
 import { useWorkflowStore } from "../../stores/workflowStore";
 
 let chatCounter = 0;
@@ -39,6 +42,7 @@ beforeEach(() => {
   uploadDocument.mockReset();
   runExtraction.mockReset();
   runFitAnalysis.mockReset();
+  updateChat.mockReset();
   listMessages.mockReset();
   listMessages.mockResolvedValue([]);
 });
@@ -129,5 +133,39 @@ describe("useWorkflow", () => {
     expect(result.current.generationAllowed).toBe(true);
     expect(result.current.coverLetterAllowed).toBe(true);
     expect(result.current.stages.resume.status).toBe("pending");
+  });
+
+  it("updates the chat title from the parsed job description after extraction", async () => {
+    uploadDocument.mockResolvedValue({ id: "doc-jd", text_preview: "" });
+    runExtraction.mockResolvedValue({
+      job_description: { company_name: "Pond", job_title: "AI Engineer" },
+      profile: {},
+      projects: [],
+      experience: [],
+    });
+    const id = freshChatId();
+    updateChat.mockResolvedValue({
+      id,
+      company_name: "Pond",
+      job_title: "AI Engineer",
+      status: "draft",
+      notes: null,
+      created_at: "2026-06-10T00:00:00Z",
+      updated_at: "2026-06-10T00:00:00Z",
+    });
+
+    const { result } = renderHook(() => useWorkflow(id));
+    await act(async () => {
+      await result.current.uploadFiles([new File(["jd"], "jd.md")], "job_description");
+    });
+    await act(async () => {
+      await result.current.runExtractionStage();
+    });
+
+    expect(updateChat).toHaveBeenCalledWith(id, {
+      company_name: "Pond",
+      job_title: "AI Engineer",
+    });
+    expect(useChatStore.getState().chats.find((chat) => chat.id === id)?.company_name).toBe("Pond");
   });
 });

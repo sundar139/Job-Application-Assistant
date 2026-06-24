@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 
 import { useChats } from "../../hooks/useChats";
+import { useArtifactStore } from "../../stores/artifactStore";
+import { useWorkflowStore } from "../../stores/workflowStore";
 
 function formatDateTime(value: string): string {
   const date = new Date(value);
@@ -9,6 +11,24 @@ function formatDateTime(value: string): string {
 
 export function ChatInfoPanel(): JSX.Element {
   const { infoSummary } = useChats();
+  const renderingArtifacts = useArtifactStore((state) => state.renderingArtifacts);
+  const fitReport = useWorkflowStore((state) => state.fitReport);
+
+  const generatedFiles = useMemo(
+    () =>
+      renderingArtifacts.map((result) => {
+        const kind = result.artifact.artifact_type === "resume" ? "Résumé" : "Cover letter";
+        return `${kind} (${result.artifact.compile_success ? "PDF" : "LaTeX"})`;
+      }),
+    [renderingArtifacts],
+  );
+
+  const selectedProjects = useMemo(
+    () => (fitReport?.top_project_candidates ?? []).map((project) => project.project_name),
+    [fitReport],
+  );
+
+  const fitScore = fitReport ? String(Math.round(fitReport.overall_score)) : infoSummary.fitScore;
 
   const metadata = useMemo(
     () => [
@@ -16,14 +36,14 @@ export function ChatInfoPanel(): JSX.Element {
       ["Job title", infoSummary.jobTitle],
       ["Date created", formatDateTime(infoSummary.createdAt)],
       ["Time created", formatDateTime(infoSummary.createdAt)],
-      ["Fit score", infoSummary.fitScore],
+      ["Fit score", fitScore],
       ["Status", infoSummary.status],
-      ["Generated files", infoSummary.generatedFiles.join(", ") || "-"],
+      ["Generated files", generatedFiles.join(", ") || "-"],
       ["Notes", infoSummary.notes || "-"],
-      ["Selected projects", infoSummary.selectedProjects.join(", ") || "-"],
+      ["Selected projects", selectedProjects.join(", ") || "-"],
       ["Last edited time", formatDateTime(infoSummary.updatedAt)],
     ],
-    [infoSummary],
+    [fitScore, generatedFiles, infoSummary, selectedProjects],
   );
 
   return (
