@@ -11,6 +11,7 @@ from app.api.routes.fit import router as fit_router
 from app.api.routes.health import router as health_router
 from app.api.routes.rendering import router as rendering_router
 from app.api.routes.resume import router as resume_router
+from app.api.routes.settings import router as settings_router
 from app.core.logging import configure_logging
 from app.db.init_db import init_db
 
@@ -33,3 +34,4 @@ app.include_router(fit_router)
 app.include_router(resume_router)
 app.include_router(cover_letter_router)
 app.include_router(rendering_router)
+app.include_router(settings_router)

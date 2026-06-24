@@ -95,6 +95,13 @@ class GeneratedArtifact(TimestampMixin, Base):
     content: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class AppSetting(TimestampMixin, Base):
+    __tablename__ = "app_settings"
+
+    key: Mapped[str] = mapped_column(String(100), primary_key=True)
+    value: Mapped[str] = mapped_column(Text)
+
+
 class Memory(TimestampMixin, Base):
     __tablename__ = "memories"
 

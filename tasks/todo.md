@@ -20,7 +20,11 @@ existing backend workflow. Each item is committed independently after its checks
   - [x] PipelineProgress with per-stage status and run buttons
   - [x] workflowStore + useWorkflow; low-fit blocks résumé/cover/render
   - [x] Errors render in ErrorBanner, not alerts
-- [ ] Settings panel with persistence
+- [x] Settings panel with persistence
+  - [x] Backend GET/PUT /api/settings + memories/notes/references CRUD (app_settings table)
+  - [x] Five sections: Saved Memories, Notes, References, Model, PDF
+  - [x] useSettings + settingsStore, backend primary with localStorage fallback
+  - [x] Save status indicator; restart simulation preserves settings
 - [ ] Artifact panel, JSON editor, validation warnings, PDF preview
 - [ ] Workflow orchestration state machine
 - [ ] E2E + regression coverage

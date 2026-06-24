@@ -1,6 +1,7 @@
 from app.db.base import Base
 from app.db.models import (  # noqa: F401
     Application,
+    AppSetting,
     Chat,
     Contact,
     CoverLetterContentRecord,
