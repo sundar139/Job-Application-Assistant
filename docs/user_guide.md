@@ -84,6 +84,24 @@ automatically.
 
 See `docs/application_strategy.md` and `docs/networking_rules.md` for the full rules.
 
+## 10. Review the evaluation dashboard
+
+- Open the **Dashboard** tab in the artifact panel to see local reliability metrics.
+- All 15 quality metrics appear as cards; metrics without enough data show “Not enough
+  data” instead of a zero.
+- The dashboard also shows compile statistics, ATS coverage, fit score analytics,
+  application history, unsupported-claim risks (with recommended fixes), evidence traces
+  (source filename and section), logged metric summaries, and the regression log.
+- Use the filters (date range, company, job title, score band, status, metric stage) to
+  narrow the view.
+- In the **Résumé** and **Cover letter** tabs, use **Show evidence traces** to see where
+  each generated bullet came from, and **Revalidate claims & evidence** to refresh them. The
+  **Validation** tab lists claim risks with risk level and recommended fix.
+
+All metrics are computed locally from your own records — nothing is sent anywhere. See
+`docs/evaluation_dashboard.md` and `docs/quality_metrics.md`.
+
 ## Not complete yet
 
-The evaluation dashboard and analytics dashboard are not implemented yet.
+Cloud deployment, packaging installers, external telemetry, and hosted analytics are not
+implemented yet.

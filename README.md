@@ -118,11 +118,25 @@ cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\backend
 - Networking strategy, outreach templates, follow-up timeline, and a local contact tracker.
 - Low-fit roles never produce apply-oriented recommendations or submission emails.
 
+## Evaluation Dashboard
+- Local-first evaluation dashboard computed only from persisted records and validation
+  outputs — no external telemetry.
+- 15 quality metrics with honest "Not enough data" handling instead of fake zeros.
+- Defensive pipeline metrics logging across all major stages (logging never breaks the
+  pipeline).
+- Claim risk detector (low/medium/high) for generated text, with recommended fixes.
+- Evidence traces linking generated bullets to compact source excerpts (filename + section),
+  surfaced in the dashboard and the résumé/cover letter JSON editors.
+- Regression log parser and dashboard panel.
+
 ## Not Yet Implemented
-- evaluation dashboard
-- analytics dashboard
+- cloud deployment
+- packaging installers
+- external telemetry / hosted analytics
 
 ## Documentation
+- Evaluation dashboard workflow: `docs/evaluation_dashboard.md`
+- Quality metric definitions: `docs/quality_metrics.md`
 - Application strategy workflow: `docs/application_strategy.md`
 - Networking rules and contact tracking: `docs/networking_rules.md`
 - Desktop app setup and workflow: `docs/desktop_app.md`

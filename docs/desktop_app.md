@@ -173,6 +173,21 @@ strategy package. The workspace has four sub-tabs:
 
 See `docs/application_strategy.md` and `docs/networking_rules.md` for the full rules.
 
+## Evaluation dashboard
+
+The artifact panel includes a **Dashboard** tab showing local reliability metrics computed
+from persisted records (no external telemetry). It displays all 15 quality metrics
+(unavailable metrics show “Not enough data” instead of zero), compile statistics, ATS
+coverage, fit score analytics, application history, an unsupported-claim risk panel, an
+evidence trace panel, logged metric summaries, and a parsed regression log. Filters for date
+range, company, job title, score band, status, and metric stage update the API request.
+
+The résumé and cover letter JSON editors expose collapsible evidence trace access and a
+“Revalidate claims & evidence” action, and the Validation tab lists claim risks with risk
+level and recommended fix. High-risk claims are visually distinct.
+
+See `docs/evaluation_dashboard.md` and `docs/quality_metrics.md` for the full rules.
+
 ## Security model
 
 The app follows secure Electron practices: `contextIsolation: true`,
@@ -182,5 +197,5 @@ ids and any path outside the data directory.
 
 ## Not complete yet
 
-The evaluation dashboard and analytics dashboard are intentionally **not** part of the
-desktop app yet.
+Cloud deployment, packaging installers, external telemetry, and hosted analytics are
+intentionally **not** part of the desktop app.

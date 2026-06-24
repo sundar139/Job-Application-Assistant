@@ -80,6 +80,20 @@
 - Strategy/networking REST endpoints and a desktop Strategy workspace.
 - See `docs/application_strategy.md` and `docs/networking_rules.md`.
 
+## Evaluation Dashboard
+- Local-first reliability metrics computed from persisted records and validation outputs;
+  no external telemetry and no third-party analytics.
+- 15 quality metrics with deterministic aggregation and database-faithful values;
+  insufficient data returns null with a warning, never a fake zero.
+- Defensive pipeline metrics logging (logging failures never break the pipeline) across
+  extraction, fit analysis, résumé, cover letter, rendering, and strategy stages.
+- Claim risk detector (low/medium/high) with recommended fixes, and evidence trace
+  aggregation linking generated text to compact source excerpts.
+- Metrics and dashboard REST endpoints, a desktop evaluation dashboard workspace, and
+  evidence/claim views in the JSON editor and validation panel.
+- See `docs/evaluation_dashboard.md` and `docs/quality_metrics.md`.
+
 ## Explicitly Out Of Scope In Current Implementation
-- evaluation dashboard
-- analytics dashboard
+- cloud deployment
+- packaging installers
+- external telemetry / hosted analytics
