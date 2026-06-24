@@ -9,6 +9,13 @@ class ChatCreate(BaseModel):
     notes: str | None = None
 
 
+class ChatUpdate(BaseModel):
+    company_name: str | None = None
+    job_title: str | None = None
+    notes: str | None = None
+    status: str | None = None
+
+
 class ChatRead(BaseModel):
     id: str
     company_name: str | None = None

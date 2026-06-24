@@ -49,3 +49,16 @@
 	Frontend workspaces must have ignore rules in place before first broad staging.
 - Prevention:
 	Use path-targeted staging for source/config files and verify `git diff --cached --name-only` before commit.
+
+- Mistake:
+	`npm run lint` failed for the desktop workspace because ESLint 9 could not find a configuration file.
+- Root cause:
+	The scaffold shipped a legacy `.eslintrc.cjs`, but ESLint 9 requires flat configuration (`eslint.config.js`).
+- Fix:
+	Replaced the legacy config with a flat `eslint.config.js` wiring `@typescript-eslint`, `react-hooks`, and `react-refresh`, disabled the core `no-undef` rule for TypeScript (handled by the compiler), and removed an unused import surfaced once linting ran.
+- Regression:
+	Verified `npm run lint` exits zero and `npm run typecheck`, `npm run test`, and `npm run build` still pass.
+- Lesson:
+	A lint script that never executed can hide latent issues; verify the tool actually runs, not just that the script exists.
+- Prevention:
+	Run `npm run lint` as part of every desktop subtask verification, not only typecheck/test/build.

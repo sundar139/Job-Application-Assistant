@@ -2,7 +2,7 @@ from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
 from app.db import models
-from app.models.chat import ChatCreate
+from app.models.chat import ChatCreate, ChatUpdate
 from app.models.message import MessageCreate
 
 
@@ -26,6 +26,15 @@ def list_chats(db: Session) -> list[models.Chat]:
 
 def get_chat(db: Session, chat_id: str) -> models.Chat | None:
     return db.get(models.Chat, chat_id)
+
+
+def update_chat(db: Session, chat: models.Chat, payload: ChatUpdate) -> models.Chat:
+    changes = payload.model_dump(exclude_unset=True)
+    for field, value in changes.items():
+        setattr(chat, field, value)
+    db.commit()
+    db.refresh(chat)
+    return chat
 
 
 def delete_chat(db: Session, chat: models.Chat) -> None:

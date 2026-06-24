@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ApiClientError, type UploadPayload } from "../../types/api";
+import { type UploadPayload } from "../../types/api";
 import { buildApiUrl, requestJson, requestUpload } from "../../services/apiClient";
 
 const originalFetch = global.fetch;

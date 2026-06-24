@@ -1,0 +1,34 @@
+# Desktop UI — Implementation Plan
+
+Builds the Windows desktop UI (Electron + React + TypeScript + Tailwind) on top of the
+existing backend workflow. Each item is committed independently after its checks pass.
+
+## Plan
+
+- [x] Scaffold Electron + React + Tailwind workspace
+- [x] Typed backend service layer
+- [ ] Chat sidebar, search, and context actions
+  - [x] Backend `PATCH /api/chats/{id}` for rename/notes/status
+  - [x] `Sidebar` container + presentational `ChatList`
+  - [x] App title bar restores smoke test
+  - [x] Search by company/title/date/fit score/status/notes/keywords
+  - [x] Info panel renders all required metadata fields
+  - [x] Repaired `npm run lint` (ESLint 9 flat config)
+- [ ] Workflow chat area + file upload
+- [ ] Settings panel with persistence
+- [ ] Artifact panel, JSON editor, validation warnings, PDF preview
+- [ ] Workflow orchestration state machine
+- [ ] E2E + regression coverage
+- [ ] Accessibility, polish, reliability pass
+- [ ] Documentation
+
+## Verification commands
+
+- Desktop: `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build`, `npm run test:e2e`
+- Backend: `.venv/Scripts/python.exe -m pytest`, `ruff check .`, `compileall app`
+
+## Review
+
+- Chat sidebar/context actions complete. Backend grew a single PATCH endpoint
+  (no schema change). Desktop: 21 unit tests pass; lint repaired to ESLint 9 flat
+  config. Backend: 189 passed, 1 skipped (no LaTeX compiler).

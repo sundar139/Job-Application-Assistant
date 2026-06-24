@@ -1,8 +1,12 @@
 import { requestJson } from "./apiClient";
-import type { Chat, ChatCreateInput, Message } from "../types/chat";
+import type { Chat, ChatCreateInput, ChatUpdateInput, Message } from "../types/chat";
 
 export function createChat(payload: ChatCreateInput): Promise<Chat> {
   return requestJson<Chat>("/api/chats", { method: "POST", body: payload });
+}
+
+export function updateChat(chatId: string, payload: ChatUpdateInput): Promise<Chat> {
+  return requestJson<Chat>(`/api/chats/${chatId}`, { method: "PATCH", body: payload });
 }
 
 export function listChats(): Promise<Chat[]> {

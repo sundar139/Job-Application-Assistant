@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
-from app.models.chat import ChatCreate, ChatRead
+from app.models.chat import ChatCreate, ChatRead, ChatUpdate
 from app.models.message import MessageCreate, MessageRead
 from app.services.chat_service import (
     create_chat,
@@ -11,6 +11,7 @@ from app.services.chat_service import (
     get_chat,
     list_chats,
     list_messages,
+    update_chat,
 )
 
 router = APIRouter(prefix="/api/chats", tags=["chats"])
@@ -34,6 +35,19 @@ def get_chat_route(chat_id: str, db: Session = Depends(get_db)) -> ChatRead:
     if chat is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Chat not found")
     return ChatRead.model_validate(chat)
+
+
+@router.patch("/{chat_id}", response_model=ChatRead)
+def update_chat_route(
+    chat_id: str,
+    payload: ChatUpdate,
+    db: Session = Depends(get_db),
+) -> ChatRead:
+    chat = get_chat(db, chat_id)
+    if chat is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Chat not found")
+    updated = update_chat(db, chat, payload)
+    return ChatRead.model_validate(updated)
 
 
 @router.delete("/{chat_id}", status_code=status.HTTP_204_NO_CONTENT)
