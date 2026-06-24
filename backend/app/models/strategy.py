@@ -76,7 +76,7 @@ class StrategyGenerationRequest(BaseModel):
     chat_id: str | None = None
     fit_report: FitReport
     job_description: JDExtraction
-    resume_content: ResumeContent
+    resume_content: ResumeContent | None = None
     cover_letter_content_id: str | None = None
     profile: ProfileExtraction
     projects: list[ProjectExtraction] = Field(default_factory=list)

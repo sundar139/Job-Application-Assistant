@@ -1,0 +1,26 @@
+{
+  "email_type": "application_submission",
+  "subject": "Application: AI Engineer at Pond & Company",
+  "greeting": "Dear [Hiring Manager Name],",
+  "body": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha improved throughput by 97%.",
+  "closing": "Best regards,\n[Your Name]",
+  "placeholders": [
+    "[Hiring Manager Name]",
+    "[Your Name]"
+  ],
+  "company_name": "Pond & Company",
+  "job_title": "AI Engineer",
+  "selected_project_names": [
+    "Claims Triage Copilot",
+    "Contract Intelligence Assistant",
+    "Incident Narrative Analyzer",
+    "Interview Prep Knowledge Graph"
+  ],
+  "evidence_sources": [],
+  "validation_result": {
+    "is_valid": true,
+    "checks": [],
+    "warnings": []
+  },
+  "word_count": 152
+}
