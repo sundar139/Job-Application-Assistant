@@ -99,6 +99,27 @@ export async function requestUpload<TResponse>(
   return (await response.json()) as TResponse;
 }
 
+export function describeApiError(error: unknown): string {
+  if (error instanceof ApiClientError) {
+    switch (error.kind) {
+      case "missing_backend_url":
+        return "Backend URL is not configured. Set VITE_BACKEND_URL in apps/desktop/.env.";
+      case "network_unavailable":
+        return "Cannot reach the backend service. Is it running at the configured URL?";
+      case "validation_error":
+        return `The backend rejected the request${error.status ? ` (${error.status})` : ""}. Check the inputs and try again.`;
+      case "server_error":
+        return `The backend reported an error${error.status ? ` (${error.status})` : ""}. See backend logs for details.`;
+      default:
+        return error.message;
+    }
+  }
+  if (error instanceof Error) {
+    return error.message;
+  }
+  return "An unexpected error occurred.";
+}
+
 export const backendUrl = () => {
   try {
     return resolveBackendUrl();

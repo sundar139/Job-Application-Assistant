@@ -14,7 +14,12 @@ existing backend workflow. Each item is committed independently after its checks
   - [x] Search by company/title/date/fit score/status/notes/keywords
   - [x] Info panel renders all required metadata fields
   - [x] Repaired `npm run lint` (ESLint 9 flat config)
-- [ ] Workflow chat area + file upload
+- [x] Workflow chat area + file upload
+  - [x] FileDropzone (kind select + type validation), UploadedFileList
+  - [x] MessageThread + MessageComposer (paste JD → job-description upload)
+  - [x] PipelineProgress with per-stage status and run buttons
+  - [x] workflowStore + useWorkflow; low-fit blocks résumé/cover/render
+  - [x] Errors render in ErrorBanner, not alerts
 - [ ] Settings panel with persistence
 - [ ] Artifact panel, JSON editor, validation warnings, PDF preview
 - [ ] Workflow orchestration state machine

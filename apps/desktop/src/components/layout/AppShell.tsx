@@ -1,4 +1,5 @@
 import { ChatInfoPanel } from "../chat/ChatInfoPanel";
+import { MainPanel } from "./MainPanel";
 import { Sidebar } from "./Sidebar";
 
 export function AppShell(): JSX.Element {
@@ -11,14 +12,7 @@ export function AppShell(): JSX.Element {
 
       <div className="grid min-h-0 flex-1 grid-cols-[320px_1fr_320px]">
         <Sidebar />
-        <main className="flex items-center justify-center border-x border-surface-border bg-surface-base p-6">
-          <div className="w-full max-w-3xl rounded-xl border border-surface-border bg-surface-panel p-8">
-            <h2 className="text-2xl font-semibold tracking-tight">Workflow Chat</h2>
-            <p className="mt-2 text-sm text-slate-300">
-              Sidebar search, context actions, and chat metadata panel are available.
-            </p>
-          </div>
-        </main>
+        <MainPanel />
         <ChatInfoPanel />
       </div>
     </div>

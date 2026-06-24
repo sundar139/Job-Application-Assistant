@@ -24,3 +24,13 @@ export function deleteChat(chatId: string): Promise<void> {
 export function listMessages(chatId: string): Promise<Message[]> {
   return requestJson<Message[]>(`/api/chats/${chatId}/messages`);
 }
+
+export function createMessage(
+  chatId: string,
+  payload: { role: string; content: string },
+): Promise<Message> {
+  return requestJson<Message>(`/api/chats/${chatId}/messages`, {
+    method: "POST",
+    body: payload,
+  });
+}
