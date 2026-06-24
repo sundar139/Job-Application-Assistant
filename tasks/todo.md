@@ -40,7 +40,11 @@ existing backend workflow. Each item is committed independently after its checks
   - [x] Playwright specs (renderer + mocked backend, no Electron): sidebar, settingsPersistence, artifactPanel, desktopWorkflow
   - [x] Web-only dev:web server bound to 127.0.0.1 for stable headless runs
   - [x] 11 e2e passing incl. full mocked new-chat→preview workflow + low-fit block
-- [ ] Accessibility, polish, reliability pass
+- [x] Accessibility, polish, reliability pass
+  - [x] Escape closes modal + context menu; focus-visible rings on buttons
+  - [x] Backend offline banner via health polling (useBackendStatus)
+  - [x] Double-submit prevention (ref guard); file upload disabled while uploading
+  - [x] Settings save status; JSON editor unsaved-changes prompt on tab switch
 - [ ] Documentation
 
 ## Verification commands

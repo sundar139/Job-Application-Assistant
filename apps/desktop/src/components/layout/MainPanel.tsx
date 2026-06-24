@@ -115,6 +115,7 @@ export function MainPanel(): JSX.Element {
 
         <section aria-label="Supporting files" className="space-y-3">
           <FileDropzone
+            disabled={workflow.uploading}
             onFiles={(files, kind) => {
               void workflow.uploadFiles(files, kind);
             }}

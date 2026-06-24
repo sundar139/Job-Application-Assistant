@@ -9,13 +9,14 @@ type JsonEditorProps = {
   value: JsonValue | null;
   emptyMessage: string;
   onSave: (value: JsonValue) => void;
+  onDirtyChange?: (dirty: boolean) => void;
 };
 
 function format(value: JsonValue | null): string {
   return value ? JSON.stringify(value, null, 2) : "";
 }
 
-export function JsonEditor({ label, value, emptyMessage, onSave }: JsonEditorProps): JSX.Element {
+export function JsonEditor({ label, value, emptyMessage, onSave, onDirtyChange }: JsonEditorProps): JSX.Element {
   const original = useMemo(() => format(value), [value]);
   const [text, setText] = useState(original);
   const [parseError, setParseError] = useState<string | null>(null);
@@ -25,11 +26,15 @@ export function JsonEditor({ label, value, emptyMessage, onSave }: JsonEditorPro
     setParseError(null);
   }, [original]);
 
+  const dirty = value ? text !== original : false;
+
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
+
   if (!value) {
     return <p className="text-xs text-slate-400">{emptyMessage}</p>;
   }
-
-  const dirty = text !== original;
 
   const handleChange = (next: string) => {
     setText(next);

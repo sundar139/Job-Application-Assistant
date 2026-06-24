@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import { derivePipeline } from "../lib/pipeline";
 import { describeApiError } from "../services/apiClient";
@@ -143,11 +143,16 @@ export function useWorkflow(chatId: string | null) {
     [addMessage, chatId, setError],
   );
 
+  const inFlight = useRef<Set<PipelineStageId>>(new Set());
+
   const runStage = useCallback(
     async (id: PipelineStageId, action: () => Promise<void>) => {
-      if (!chatId || stages[id].status === "running") {
+      // Synchronous ref guard prevents double-submit even before the "running"
+      // status has been committed to state.
+      if (!chatId || stages[id].status === "running" || inFlight.current.has(id)) {
         return;
       }
+      inFlight.current.add(id);
       setError(null);
       setStage(id, "running");
       try {
@@ -156,6 +161,8 @@ export function useWorkflow(chatId: string | null) {
         const message = describeApiError(err);
         setStage(id, "failed", message);
         setError(message);
+      } finally {
+        inFlight.current.delete(id);
       }
     },
     [chatId, setError, setStage, stages],
@@ -260,6 +267,8 @@ export function useWorkflow(chatId: string | null) {
     [files],
   );
 
+  const uploading = useMemo(() => files.some((file) => file.uploadStatus === "uploading"), [files]);
+
   const generationAllowed = fitReport?.resume_generation_allowed ?? false;
   const coverLetterAllowed = fitReport?.cover_letter_generation_allowed ?? false;
   const lowFit = fitReport ? fitReport.overall_score < 60 : false;
@@ -283,6 +292,7 @@ export function useWorkflow(chatId: string | null) {
     fitReport,
     error,
     hasJobDescription,
+    uploading,
     generationAllowed,
     coverLetterAllowed,
     lowFit,

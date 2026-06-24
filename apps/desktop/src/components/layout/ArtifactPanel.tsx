@@ -22,6 +22,18 @@ export function ArtifactPanel(): JSX.Element {
   const fitReport = useWorkflowStore((state) => state.fitReport);
   const artifacts = useArtifacts(selectedChatId);
   const [active, setActive] = useState<ArtifactTabId>("fit");
+  const [editorDirty, setEditorDirty] = useState(false);
+
+  const selectTab = (next: ArtifactTabId) => {
+    if (
+      editorDirty &&
+      !window.confirm("You have unsaved changes in the editor. Discard them?")
+    ) {
+      return;
+    }
+    setEditorDirty(false);
+    setActive(next);
+  };
 
   if (!selectedChatId) {
     return (
@@ -37,7 +49,7 @@ export function ArtifactPanel(): JSX.Element {
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">Artifacts</h2>
       </header>
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
-        <ArtifactTabs tabs={TABS} active={active} onSelect={setActive} />
+        <ArtifactTabs tabs={TABS} active={active} onSelect={selectTab} />
 
         {active === "fit" ? (
           fitReport ? (
@@ -79,6 +91,7 @@ export function ArtifactPanel(): JSX.Element {
             value={artifacts.resumeContent}
             emptyMessage="No résumé generated yet."
             onSave={artifacts.saveResume}
+            onDirtyChange={setEditorDirty}
           />
         ) : null}
 
@@ -88,6 +101,7 @@ export function ArtifactPanel(): JSX.Element {
             value={artifacts.coverLetterContent}
             emptyMessage="No cover letter generated yet."
             onSave={artifacts.saveCoverLetter}
+            onDirtyChange={setEditorDirty}
           />
         ) : null}
 

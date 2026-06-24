@@ -168,4 +168,26 @@ describe("useWorkflow", () => {
     });
     expect(useChatStore.getState().chats.find((chat) => chat.id === id)?.company_name).toBe("Pond");
   });
+
+  it("prevents double-submitting a stage", async () => {
+    let resolveExtraction: ((value: unknown) => void) | undefined;
+    runExtraction.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveExtraction = resolve;
+        }),
+    );
+
+    const id = freshChatId();
+    const { result } = renderHook(() => useWorkflow(id));
+
+    await act(async () => {
+      const first = result.current.runExtractionStage();
+      const second = result.current.runExtractionStage();
+      resolveExtraction?.({ job_description: {}, profile: {}, projects: [], experience: [] });
+      await Promise.all([first, second]);
+    });
+
+    expect(runExtraction).toHaveBeenCalledTimes(1);
+  });
 });

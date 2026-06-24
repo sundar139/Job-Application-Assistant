@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ChatInfoPanel } from "../chat/ChatInfoPanel";
 import { Button } from "../common/Button";
 import { Modal } from "../common/Modal";
+import { useBackendStatus } from "../../hooks/useBackendStatus";
 import { useChatStore } from "../../stores/chatStore";
 import { ArtifactPanel } from "./ArtifactPanel";
 import { MainPanel } from "./MainPanel";
@@ -13,6 +14,7 @@ export function AppShell(): JSX.Element {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const infoPanelOpen = useChatStore((state) => state.infoPanelOpen);
   const setInfoPanelOpen = useChatStore((state) => state.setInfoPanelOpen);
+  const backendStatus = useBackendStatus();
 
   return (
     <div className="flex h-screen flex-col bg-surface-base text-slate-100">
@@ -25,6 +27,15 @@ export function AppShell(): JSX.Element {
           </Button>
         </div>
       </header>
+
+      {backendStatus === "offline" ? (
+        <div
+          role="alert"
+          className="border-b border-rose-700/60 bg-rose-950/40 px-4 py-2 text-center text-xs text-rose-100"
+        >
+          Backend offline — start the local backend at the configured URL to run the workflow.
+        </div>
+      ) : null}
 
       <div className="grid min-h-0 flex-1 grid-cols-[300px_minmax(0,1fr)_400px]">
         <Sidebar />
