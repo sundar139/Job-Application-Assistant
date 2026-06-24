@@ -8,6 +8,7 @@ import { JsonEditor } from "../artifacts/JsonEditor";
 import { PdfPreview } from "../artifacts/PdfPreview";
 import { ValidationWarnings } from "../artifacts/ValidationWarnings";
 import { EmptyState } from "../common/EmptyState";
+import { EvaluationDashboard } from "../dashboard/EvaluationDashboard";
 import { StrategyWorkspace } from "../strategy/StrategyWorkspace";
 
 const TABS = [
@@ -17,6 +18,7 @@ const TABS = [
   { id: "rendering" as const, label: "Documents" },
   { id: "validation" as const, label: "Validation" },
   { id: "strategy" as const, label: "Strategy" },
+  { id: "dashboard" as const, label: "Dashboard" },
 ];
 
 export function ArtifactPanel(): JSX.Element {
@@ -114,6 +116,8 @@ export function ArtifactPanel(): JSX.Element {
         ) : null}
 
         {active === "strategy" ? <StrategyWorkspace chatId={selectedChatId} /> : null}
+
+        {active === "dashboard" ? <EvaluationDashboard /> : null}
       </div>
     </aside>
   );

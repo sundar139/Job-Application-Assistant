@@ -4,7 +4,8 @@ export type ArtifactTabId =
   | "cover_letter"
   | "rendering"
   | "validation"
-  | "strategy";
+  | "strategy"
+  | "dashboard";
 
 export type ArtifactTab = {
   id: ArtifactTabId;
