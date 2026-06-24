@@ -69,6 +69,125 @@ export async function installBackendMock(page: Page, options: MockOptions = {}):
   let counter = 0;
   const nextId = (prefix: string) => `${prefix}-${(counter += 1)}`;
 
+  const COMPANY = "Pond & Company";
+  const TITLE = "AI Engineer";
+  const SELECTED_PROJECTS = [
+    "Claims Triage Copilot",
+    "Contract Intelligence Assistant",
+    "Incident Narrative Analyzer",
+    "Interview Prep Knowledge Graph",
+  ];
+  const EMAIL_BODY = Array(8)
+    .fill(
+      `I am applying for the ${TITLE} role at ${COMPANY} and I am excited to contribute reliably.`,
+    )
+    .join(" ");
+  const EMAIL_WORD_COUNT = EMAIL_BODY.split(/\s+/).filter(Boolean).length;
+
+  const buildEmail = (type: string) => ({
+    email_type: type,
+    subject: `Application: ${TITLE} at Pond`,
+    greeting: "Dear [Hiring Manager Name],",
+    body: EMAIL_BODY,
+    closing: "Best regards,\n[Your Name]",
+    placeholders: ["[Hiring Manager Name]", "[Your Name]"],
+    company_name: COMPANY,
+    job_title: TITLE,
+    selected_project_names: [...SELECTED_PROJECTS],
+    validation_result: { is_valid: true, checks: [], warnings: [] },
+    word_count: EMAIL_WORD_COUNT,
+    generated_at: null,
+  });
+
+  const allowedEmailTypes = [
+    "application_submission",
+    "recruiter_follow_up",
+    "networking",
+    "referral_request",
+    "alumni_outreach",
+    "hiring_manager_outreach",
+    "interview_thank_you",
+    "application_status_follow_up",
+  ];
+  const lowFitEmailTypes = ["networking", "alumni_outreach"];
+  const emailTypes = generationAllowed ? allowedEmailTypes : lowFitEmailTypes;
+
+  const networkingStrategy = {
+    company_name: COMPANY,
+    job_title: TITLE,
+    who_to_search_for: ["Recruiter at the company", "Hiring manager", "Alumni"],
+    search_queries: [
+      {
+        query: `site:linkedin.com/in "${COMPANY}" "Recruiter" "${TITLE}"`,
+        category: "recruiter",
+        rationale: "Find recruiters at the company.",
+      },
+      {
+        query: `site:linkedin.com/in "${COMPANY}" "Talent Acquisition"`,
+        category: "talent_acquisition",
+        rationale: "Find talent acquisition partners.",
+      },
+    ],
+    priority_order: ["recruiter", "talent_acquisition", "hiring_manager"],
+    message_templates: [
+      { template_type: "connection_request", subject: null, body: "Hi [Contact Name], ..." },
+    ],
+    follow_up_timeline: [
+      { timing: "Day 0", action: "Send the initial message." },
+      { timing: "Day 3", action: "Send a gentle follow-up." },
+      { timing: "Day 7", action: "Send a final follow-up." },
+    ],
+    contact_tracking_checklist: ["Record each contact you find."],
+    warnings: ["Manual search only. Do not scrape or automate LinkedIn."],
+    chat_id: chats[0]?.id ?? null,
+    generated_at: null,
+  };
+
+  const strategyPackage = {
+    chat_id: chats[0]?.id ?? null,
+    company_name: COMPANY,
+    job_title: TITLE,
+    overall_score: score,
+    score_band: generationAllowed ? "good_fit" : "low_fit",
+    selected_project_names: [...SELECTED_PROJECTS],
+    application_strategy: {
+      fit_summary: generationAllowed
+        ? "Good fit for the role."
+        : "Below the application threshold.",
+      application_recommendation: generationAllowed ? "apply" : "do_not_apply_upskill_first",
+      positioning_statement: "Position around your strongest selected projects.",
+      strengths_to_emphasize: ["Strong delivery track record"],
+      risks_and_gaps: generationAllowed ? [] : ["Close gap: Kubernetes"],
+      submission_plan: generationAllowed
+        ? ["Attach resume and cover letter."]
+        : ["Do not submit an application yet."],
+      follow_up_plan: ["Follow up after a week."],
+      networking_plan_summary: "Use manual search to find recruiters and the hiring team.",
+      materials_checklist: ["Tailored resume"],
+      timeline: "One to two weeks.",
+      warnings: generationAllowed ? [] : ["Fit score is below 60."],
+    },
+    interview_prep: {
+      likely_screening_questions: ["Tell me about your background."],
+      technical_questions: ["How would you build an LLM workflow?"],
+      behavioral_questions: ["Tell me about a tight deadline."],
+      project_deep_dive_questions: SELECTED_PROJECTS.map((name) => `Walk me through ${name}.`),
+      company_role_questions: [`How does this ${TITLE} role help ${COMPANY}?`],
+      answer_talking_points: ["Anchor answers in the selected projects."],
+      risk_questions: generationAllowed
+        ? ["Where is your steepest learning curve?"]
+        : ["How would you handle a requirement around Kubernetes?"],
+      questions_to_ask_interviewer: ["What does success look like in 90 days?"],
+      preparation_checklist: ["Review the job description."],
+    },
+    emails: emailTypes.map(buildEmail),
+    networking_strategy: networkingStrategy,
+    warnings: generationAllowed ? [] : ["Fit score is below 60."],
+    generated_at: null,
+  };
+
+  const contacts: Array<Record<string, unknown>> = [];
+
   const fitReport = {
     overall_score: score,
     score_band: generationAllowed ? "good_fit" : "low_fit",
@@ -213,6 +332,74 @@ export async function installBackendMock(page: Page, options: MockOptions = {}):
     }
     if (/^\/api\/(memories|notes|references)$/.test(path)) {
       return method === "GET" ? json(route, []) : json(route, { id: nextId("item") }, 201);
+    }
+
+    if (/\/strategy\/generate$/.test(path) && method === "POST") {
+      return json(route, {
+        blocked: false,
+        reason: null,
+        strategy_package: strategyPackage,
+        warnings: strategyPackage.warnings,
+      });
+    }
+    if (/\/strategy\/latest$/.test(path) && method === "GET") {
+      return json(route, { detail: "not found" }, 404);
+    }
+    if (/\/networking\/generate$/.test(path) && method === "POST") {
+      return json(route, networkingStrategy);
+    }
+    if (/\/networking\/latest$/.test(path) && method === "GET") {
+      return json(route, { detail: "not found" }, 404);
+    }
+
+    const contactsMatch = path.match(/^\/api\/chats\/([^/]+)\/contacts$/);
+    if (contactsMatch && method === "GET") {
+      return json(route, contacts);
+    }
+    if (contactsMatch && method === "POST") {
+      const body = JSON.parse(request.postData() ?? "{}");
+      const now = new Date().toISOString();
+      const contact = {
+        id: nextId("contact"),
+        chat_id: contactsMatch[1],
+        name: body.name ?? null,
+        company: body.company,
+        role_or_title: body.role_or_title ?? null,
+        source: body.source ?? "manual_search",
+        priority: body.priority ?? "medium",
+        status: body.status ?? "to_find",
+        search_query_used: body.search_query_used ?? null,
+        linkedin_url: body.linkedin_url ?? null,
+        email: body.email ?? null,
+        notes: body.notes ?? null,
+        last_contacted_at: null,
+        next_follow_up_at: body.next_follow_up_at ?? null,
+        created_at: now,
+        updated_at: now,
+      };
+      contacts.push(contact);
+      return json(route, contact, 201);
+    }
+
+    const contactItemMatch = path.match(/^\/api\/contacts\/([^/]+)$/);
+    if (contactItemMatch && method === "PATCH") {
+      const body = JSON.parse(request.postData() ?? "{}");
+      const contact = contacts.find((item) => item.id === contactItemMatch[1]);
+      if (!contact) {
+        return json(route, { detail: "Contact not found" }, 404);
+      }
+      Object.assign(contact, body);
+      if (body.status === "contacted" && !contact.last_contacted_at) {
+        contact.last_contacted_at = new Date().toISOString();
+      }
+      return json(route, contact);
+    }
+    if (contactItemMatch && method === "DELETE") {
+      const index = contacts.findIndex((item) => item.id === contactItemMatch[1]);
+      if (index >= 0) {
+        contacts.splice(index, 1);
+      }
+      return route.fulfill({ status: 204, body: "" });
     }
 
     return json(route, {}, 200);
