@@ -14,6 +14,7 @@ from app.services.extraction.experience_parser import parse_experience_text
 from app.services.extraction.jd_parser import parse_jd_text
 from app.services.extraction.profile_parser import parse_profile_text
 from app.services.extraction.projects_parser import parse_projects_text
+from app.services.metrics import pipeline_metrics
 from app.validators.structured_output import (
     StructuredValidationError,
     validate_extraction_input,
@@ -82,6 +83,12 @@ def _persist_structured_output(
     db.add(row)
     db.commit()
     db.refresh(row)
+    pipeline_metrics.record_extraction(
+        db,
+        chat_id=chat_id,
+        extraction_kind=extraction_kind,
+        status="success" if validation_status == "valid" else "warning",
+    )
     return row
 
 

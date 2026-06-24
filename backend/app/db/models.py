@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -310,3 +310,57 @@ class CoverLetterContentRecord(TimestampMixin, Base):
     )
     payload_json: Mapped[str] = mapped_column(Text)
     validation_status: Mapped[str] = mapped_column(String(30), default="valid")
+
+
+class EvaluationMetricRecord(TimestampMixin, Base):
+    __tablename__ = "evaluation_metrics"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    chat_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    application_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("applications.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    stage: Mapped[str] = mapped_column(String(50), index=True)
+    metric_name: Mapped[str] = mapped_column(String(100), index=True)
+    metric_value: Mapped[float | None] = mapped_column(Float, nullable=True)
+    metric_unit: Mapped[str] = mapped_column(String(50), default="count")
+    status: Mapped[str] = mapped_column(String(30), index=True, default="success")
+    duration_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
+    warning_count: Mapped[int] = mapped_column(Integer, default=0)
+    unsupported_claim_count: Mapped[int] = mapped_column(Integer, default=0)
+    validation_error_count: Mapped[int] = mapped_column(Integer, default=0)
+    payload_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class DashboardSnapshotRecord(TimestampMixin, Base):
+    __tablename__ = "dashboard_snapshots"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    payload_json: Mapped[str] = mapped_column(Text)
+
+
+class ClaimRiskRecord(TimestampMixin, Base):
+    __tablename__ = "claim_risks"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    chat_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    artifact_type: Mapped[str] = mapped_column(String(50), index=True)
+    risk_level: Mapped[str] = mapped_column(String(20), index=True)
+    payload_json: Mapped[str] = mapped_column(Text)
+
+
+class EvidenceTraceRecord(TimestampMixin, Base):
+    __tablename__ = "evidence_traces"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    chat_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("chats.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    artifact_id: Mapped[str | None] = mapped_column(String(36), index=True, nullable=True)
+    artifact_type: Mapped[str] = mapped_column(String(50), index=True)
+    field_path: Mapped[str] = mapped_column(String(255), index=True)
+    payload_json: Mapped[str] = mapped_column(Text)

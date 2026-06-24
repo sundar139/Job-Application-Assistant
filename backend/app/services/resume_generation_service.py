@@ -12,6 +12,7 @@ from app.models.profile import ProfileExtraction
 from app.models.project import ProjectExtraction
 from app.models.resume import ResumeContent, ResumeGenerationRequest, ResumeGenerationResponse
 from app.services.chat_service import get_chat
+from app.services.metrics import pipeline_metrics
 from app.services.resume.resume_generator import generate_resume_content
 
 
@@ -24,6 +25,9 @@ def generate_and_persist_resume_content(
 
     response = generate_resume_content(request)
     if response.blocked or response.resume_content is None:
+        pipeline_metrics.record_resume_generation(
+            db, chat_id=request.chat_id, resume_content=None, blocked=True
+        )
         return response
 
     assert response.resume_content is not None
@@ -45,6 +49,9 @@ def generate_and_persist_resume_content(
     db.refresh(record)
 
     persisted = response.resume_content.model_copy(update={"chat_id": record.chat_id})
+    pipeline_metrics.record_resume_generation(
+        db, chat_id=record.chat_id, resume_content=persisted
+    )
     return response.model_copy(update={"resume_content": persisted})
 
 

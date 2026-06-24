@@ -10,6 +10,7 @@ from app.models.rendering import RenderResult
 from app.models.resume import ResumeContent
 from app.services.chat_service import get_chat
 from app.services.cover_letter_generation_service import get_latest_cover_letter_content
+from app.services.metrics import pipeline_metrics
 from app.services.rendering.document_renderer import (
     render_cover_letter_document,
     render_resume_document,
@@ -29,6 +30,14 @@ def _persist_render_artifact(db: Session, result: RenderResult) -> None:
         )
     )
     db.commit()
+    pipeline_metrics.record_rendering(
+        db,
+        chat_id=artifact.chat_id,
+        artifact_type=artifact.artifact_type,
+        success=bool(artifact.compile_success),
+        page_count=artifact.page_count,
+        error_count=len(artifact.errors or []),
+    )
 
 
 def render_resume(db: Session, *, chat_id: str, content: ResumeContent) -> RenderResult:

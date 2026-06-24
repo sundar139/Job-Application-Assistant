@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.db import models
 from app.models.fit import FitAnalysisRequest, FitAnalysisResponse, FitReport
 from app.services.chat_service import get_chat
+from app.services.metrics import pipeline_metrics
 from app.services.scoring.fit_scorer import score_fit_report
 from app.services.scoring.gap_analyzer import analyze_fit_gaps, build_low_fit_action_plan
 from app.services.scoring.recommendation_engine import build_recommendation_decision
@@ -114,6 +115,7 @@ def run_fit_analysis(db: Session, payload: FitAnalysisRequest) -> FitAnalysisRes
         fit_report_id=db_row.id,
         report=report_with_id,
     )
+    pipeline_metrics.record_fit_analysis(db, chat_id=payload.chat_id, report=report_with_id)
     return FitAnalysisResponse(report=report_with_id)
 
 

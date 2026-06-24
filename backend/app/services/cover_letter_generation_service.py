@@ -11,6 +11,7 @@ from app.models.cover_letter import (
 )
 from app.services.chat_service import get_chat
 from app.services.cover_letter.cover_letter_generator import generate_cover_letter_content
+from app.services.metrics import pipeline_metrics
 
 
 def generate_and_persist_cover_letter_content(
@@ -22,6 +23,9 @@ def generate_and_persist_cover_letter_content(
 
     response = generate_cover_letter_content(request)
     if response.blocked or response.cover_letter_content is None:
+        pipeline_metrics.record_cover_letter_generation(
+            db, chat_id=request.chat_id, cover_letter_content=None, blocked=True
+        )
         return response
 
     validation_status = "invalid"
@@ -52,6 +56,9 @@ def generate_and_persist_cover_letter_content(
     db.refresh(record)
 
     persisted = response.cover_letter_content.model_copy(update={"chat_id": record.chat_id})
+    pipeline_metrics.record_cover_letter_generation(
+        db, chat_id=record.chat_id, cover_letter_content=persisted
+    )
     return response.model_copy(update={"cover_letter_content": persisted})
 
 

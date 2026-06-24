@@ -17,6 +17,7 @@ from app.models.strategy import (
     StrategyPackage,
 )
 from app.services.chat_service import get_chat
+from app.services.metrics import metrics_logger, pipeline_metrics
 from app.services.networking.networking_strategy_generator import (
     generate_networking_strategy,
 )
@@ -151,6 +152,16 @@ def generate_and_persist_strategy_package(
     )
 
     db.commit()
+
+    pipeline_metrics.record_strategy_generation(
+        db, chat_id=request.chat_id, strategy_package=package
+    )
+    metrics_logger.log_application_package_summary(
+        db,
+        chat_id=request.chat_id,
+        warning_count=len(package.warnings),
+        status="success",
+    )
     return response
 
 
