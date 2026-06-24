@@ -1,4 +1,10 @@
-export type ArtifactTabId = "fit" | "resume" | "cover_letter" | "rendering" | "validation";
+export type ArtifactTabId =
+  | "fit"
+  | "resume"
+  | "cover_letter"
+  | "rendering"
+  | "validation"
+  | "strategy";
 
 export type ArtifactTab = {
   id: ArtifactTabId;

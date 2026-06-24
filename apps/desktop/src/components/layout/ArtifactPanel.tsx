@@ -8,6 +8,7 @@ import { JsonEditor } from "../artifacts/JsonEditor";
 import { PdfPreview } from "../artifacts/PdfPreview";
 import { ValidationWarnings } from "../artifacts/ValidationWarnings";
 import { EmptyState } from "../common/EmptyState";
+import { StrategyWorkspace } from "../strategy/StrategyWorkspace";
 
 const TABS = [
   { id: "fit" as const, label: "Fit report" },
@@ -15,6 +16,7 @@ const TABS = [
   { id: "cover_letter" as const, label: "Cover letter" },
   { id: "rendering" as const, label: "Documents" },
   { id: "validation" as const, label: "Validation" },
+  { id: "strategy" as const, label: "Strategy" },
 ];
 
 export function ArtifactPanel(): JSX.Element {
@@ -110,6 +112,8 @@ export function ArtifactPanel(): JSX.Element {
         {active === "validation" ? (
           <ValidationWarnings warnings={artifacts.validationWarnings} />
         ) : null}
+
+        {active === "strategy" ? <StrategyWorkspace chatId={selectedChatId} /> : null}
       </div>
     </aside>
   );
