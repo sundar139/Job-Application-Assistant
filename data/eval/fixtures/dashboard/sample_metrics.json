@@ -1,0 +1,20 @@
+[
+  {"stage": "structured_extraction", "metric_name": "job_description_extraction", "metric_value": 1.0, "metric_unit": "bool", "status": "success"},
+  {"stage": "structured_extraction", "metric_name": "job_description_extraction", "metric_value": 1.0, "metric_unit": "bool", "status": "success"},
+  {"stage": "structured_extraction", "metric_name": "job_description_extraction", "metric_value": 0.0, "metric_unit": "bool", "status": "failed"},
+  {"stage": "structured_extraction", "metric_name": "resume_extraction", "metric_value": 1.0, "metric_unit": "bool", "status": "success"},
+  {"stage": "fit_analysis", "metric_name": "fit_score", "metric_value": 80.0, "metric_unit": "score", "status": "success"},
+  {"stage": "fit_analysis", "metric_name": "fit_score", "metric_value": 80.0, "metric_unit": "score", "status": "success"},
+  {"stage": "latex_rendering", "metric_name": "resume_compile", "metric_value": 1.0, "metric_unit": "bool", "status": "success", "payload": {"artifact_type": "resume", "success": true, "page_count": 1, "error_count": 0}},
+  {"stage": "latex_rendering", "metric_name": "resume_compile", "metric_value": 0.0, "metric_unit": "bool", "status": "failed", "validation_error_count": 1, "payload": {"artifact_type": "resume", "success": false, "page_count": null, "error_count": 1}},
+  {"stage": "latex_rendering", "metric_name": "cover_letter_compile", "metric_value": 1.0, "metric_unit": "bool", "status": "success", "payload": {"artifact_type": "cover_letter", "success": true, "page_count": 1, "error_count": 0}},
+  {"stage": "resume_generation", "metric_name": "resume_generation", "metric_value": 1.0, "metric_unit": "bool", "status": "success", "payload": {"ats_required_coverage_percent": 80.0}},
+  {"stage": "resume_generation", "metric_name": "resume_generation", "metric_value": 1.0, "metric_unit": "bool", "status": "warning", "unsupported_claim_count": 1, "validation_error_count": 1, "payload": {"ats_required_coverage_percent": 90.0}},
+  {"stage": "cover_letter_generation", "metric_name": "cover_letter_generation", "metric_value": 1.0, "metric_unit": "bool", "status": "success"},
+  {"stage": "user_json_edit", "metric_name": "user_json_edit", "metric_value": 1.0, "metric_unit": "count", "status": "success", "payload": {"artifact_type": "resume_content", "field_path": "projects[0].bullets[0]"}},
+  {"stage": "user_json_edit", "metric_name": "user_json_edit", "metric_value": 1.0, "metric_unit": "count", "status": "success", "payload": {"artifact_type": "resume_content", "field_path": "projects[0].bullets[1]"}},
+  {"stage": "full_application_package", "metric_name": "application_package_generation", "metric_value": 1000.0, "metric_unit": "ms", "status": "success", "duration_ms": 1000.0},
+  {"stage": "full_application_package", "metric_name": "application_package_generation", "metric_value": 2000.0, "metric_unit": "ms", "status": "success", "duration_ms": 2000.0},
+  {"stage": "validation_run", "metric_name": "validation_summary", "metric_value": 2.0, "metric_unit": "count", "status": "warning", "warning_count": 2},
+  {"stage": "validation_run", "metric_name": "validation_summary", "metric_value": 4.0, "metric_unit": "count", "status": "warning", "warning_count": 4}
+]
