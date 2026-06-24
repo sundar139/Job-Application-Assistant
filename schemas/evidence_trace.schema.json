@@ -1,0 +1,163 @@
+{
+  "$defs": {
+    "EvidenceTraceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        },
+        "source_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Kind"
+        },
+        "source_section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Section"
+        },
+        "evidence_text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Evidence Text",
+          "type": "string"
+        },
+        "character_start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character Start"
+        },
+        "character_end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character End"
+        }
+      },
+      "required": [
+        "evidence_text"
+      ],
+      "title": "EvidenceTraceSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Id"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "artifact_type": {
+      "pattern": "^(resume_bullet|project_bullet|experience_bullet|cover_letter_paragraph|email_claim|strategy_claim|selected_project|skill_item)$",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "field_path": {
+      "minLength": 1,
+      "title": "Field Path",
+      "type": "string"
+    },
+    "generated_text": {
+      "minLength": 1,
+      "title": "Generated Text",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/EvidenceTraceSource"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "risk_level": {
+      "anyOf": [
+        {
+          "pattern": "^(low|medium|high)$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Level"
+    },
+    "warning": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Warning"
+    }
+  },
+  "required": [
+    "artifact_type",
+    "field_path",
+    "generated_text"
+  ],
+  "title": "EvidenceTrace",
+  "type": "object"
+}

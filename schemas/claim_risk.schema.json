@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim_text": {
+      "minLength": 1,
+      "title": "Claim Text",
+      "type": "string"
+    },
+    "risk_level": {
+      "pattern": "^(low|medium|high)$",
+      "title": "Risk Level",
+      "type": "string"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "recommended_fix": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recommended Fix"
+    },
+    "evidence_sources": {
+      "items": {
+        "$ref": "#/$defs/ResumeEvidenceSource"
+      },
+      "title": "Evidence Sources",
+      "type": "array"
+    },
+    "source_field": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Field"
+    },
+    "artifact_type": {
+      "pattern": "^(resume_bullet|project_bullet|experience_bullet|cover_letter_paragraph|email_claim|strategy_claim|user_json_edit|skill_item)$",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    }
+  },
+  "required": [
+    "claim_text",
+    "risk_level",
+    "reason",
+    "artifact_type"
+  ],
+  "title": "ClaimRisk",
+  "type": "object"
+}

@@ -1,0 +1,926 @@
+{
+  "$defs": {
+    "ApplicationHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "total_chats": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Total Chats",
+          "type": "integer"
+        },
+        "total_applications": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Total Applications",
+          "type": "integer"
+        },
+        "status_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Status Counts",
+          "type": "object"
+        },
+        "score_band_counts": {
+          "items": {
+            "$ref": "#/$defs/ScoreBandCount"
+          },
+          "title": "Score Band Counts",
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ApplicationHistoryItem"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "title": "ApplicationHistory",
+      "type": "object"
+    },
+    "ApplicationHistoryItem": {
+      "additionalProperties": false,
+      "properties": {
+        "chat_id": {
+          "title": "Chat Id",
+          "type": "string"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company"
+        },
+        "job_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "overall_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overall Score"
+        },
+        "score_band": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score Band"
+        },
+        "generated_artifact_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Generated Artifact Count",
+          "type": "integer"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        }
+      },
+      "required": [
+        "chat_id"
+      ],
+      "title": "ApplicationHistoryItem",
+      "type": "object"
+    },
+    "ClaimRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_text": {
+          "minLength": 1,
+          "title": "Claim Text",
+          "type": "string"
+        },
+        "risk_level": {
+          "pattern": "^(low|medium|high)$",
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "recommended_fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommended Fix"
+        },
+        "evidence_sources": {
+          "items": {
+            "$ref": "#/$defs/ResumeEvidenceSource"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        },
+        "source_field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Field"
+        },
+        "artifact_type": {
+          "pattern": "^(resume_bullet|project_bullet|experience_bullet|cover_letter_paragraph|email_claim|strategy_claim|user_json_edit|skill_item)$",
+          "title": "Artifact Type",
+          "type": "string"
+        },
+        "chat_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chat Id"
+        }
+      },
+      "required": [
+        "claim_text",
+        "risk_level",
+        "reason",
+        "artifact_type"
+      ],
+      "title": "ClaimRisk",
+      "type": "object"
+    },
+    "DashboardFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "date_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date From"
+        },
+        "date_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date To"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company"
+        },
+        "job_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job Title"
+        },
+        "score_band": {
+          "anyOf": [
+            {
+              "pattern": "^(low_fit|borderline_fit|good_fit|strong_fit)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score Band"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "pattern": "^(success|warning|failed|blocked|skipped)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "pattern": "^(document_upload|structured_extraction|fit_analysis|resume_generation|cover_letter_generation|latex_rendering|strategy_generation|networking_generation|user_json_edit|validation_run|full_application_package)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stage"
+        }
+      },
+      "title": "DashboardFilter",
+      "type": "object"
+    },
+    "EvidenceTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "chat_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chat Id"
+        },
+        "artifact_type": {
+          "pattern": "^(resume_bullet|project_bullet|experience_bullet|cover_letter_paragraph|email_claim|strategy_claim|selected_project|skill_item)$",
+          "title": "Artifact Type",
+          "type": "string"
+        },
+        "field_path": {
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        },
+        "generated_text": {
+          "minLength": 1,
+          "title": "Generated Text",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/EvidenceTraceSource"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "risk_level": {
+          "anyOf": [
+            {
+              "pattern": "^(low|medium|high)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Level"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "field_path",
+        "generated_text"
+      ],
+      "title": "EvidenceTrace",
+      "type": "object"
+    },
+    "EvidenceTraceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        },
+        "source_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Kind"
+        },
+        "source_section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Section"
+        },
+        "evidence_text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Evidence Text",
+          "type": "string"
+        },
+        "character_start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character Start"
+        },
+        "character_end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character End"
+        }
+      },
+      "required": [
+        "evidence_text"
+      ],
+      "title": "EvidenceTraceSource",
+      "type": "object"
+    },
+    "MetricSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "metric_name": {
+          "minLength": 1,
+          "title": "Metric Name",
+          "type": "string"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stage"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "success_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Success Count",
+          "type": "integer"
+        },
+        "warning_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Warning Count",
+          "type": "integer"
+        },
+        "failed_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Failed Count",
+          "type": "integer"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "metric_name",
+        "count",
+        "unit"
+      ],
+      "title": "MetricSummary",
+      "type": "object"
+    },
+    "QualityMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "sample_size": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Sample Size",
+          "type": "integer"
+        },
+        "available": {
+          "default": true,
+          "title": "Available",
+          "type": "boolean"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning"
+        }
+      },
+      "required": [
+        "name",
+        "unit"
+      ],
+      "title": "QualityMetric",
+      "type": "object"
+    },
+    "QualityMetricSet": {
+      "additionalProperties": false,
+      "properties": {
+        "jd_parsing_accuracy": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "profile_extraction_accuracy": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "fit_score_consistency": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "unsupported_claim_rate": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "hallucination_rate": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "resume_compile_success_rate": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "cover_letter_compile_success_rate": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "one_page_success_rate": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "ats_keyword_coverage": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "project_selection_relevance": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "user_edit_rate": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "time_to_generate_application_package": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "validation_warning_frequency": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "latex_compile_error_frequency": {
+          "$ref": "#/$defs/QualityMetric"
+        },
+        "cross_document_consistency_score": {
+          "$ref": "#/$defs/QualityMetric"
+        }
+      },
+      "required": [
+        "jd_parsing_accuracy",
+        "profile_extraction_accuracy",
+        "fit_score_consistency",
+        "unsupported_claim_rate",
+        "hallucination_rate",
+        "resume_compile_success_rate",
+        "cover_letter_compile_success_rate",
+        "one_page_success_rate",
+        "ats_keyword_coverage",
+        "project_selection_relevance",
+        "user_edit_rate",
+        "time_to_generate_application_package",
+        "validation_warning_frequency",
+        "latex_compile_error_frequency",
+        "cross_document_consistency_score"
+      ],
+      "title": "QualityMetricSet",
+      "type": "object"
+    },
+    "RegressionLogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "mistake": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mistake"
+        },
+        "root_cause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root Cause"
+        },
+        "fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fix"
+        },
+        "regression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regression"
+        },
+        "lesson": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lesson"
+        },
+        "prevention": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prevention"
+        },
+        "is_complete": {
+          "default": false,
+          "title": "Is Complete",
+          "type": "boolean"
+        }
+      },
+      "title": "RegressionLogEntry",
+      "type": "object"
+    },
+    "RegressionLogSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "total_entries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Total Entries",
+          "type": "integer"
+        },
+        "complete_entries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Complete Entries",
+          "type": "integer"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/RegressionLogEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "title": "RegressionLogSummary",
+      "type": "object"
+    },
+    "ResumeEvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "source_value": {
+          "minLength": 1,
+          "title": "Source Value",
+          "type": "string"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Filename"
+        }
+      },
+      "required": [
+        "source_kind",
+        "field_name",
+        "source_value"
+      ],
+      "title": "ResumeEvidenceSource",
+      "type": "object"
+    },
+    "ScoreBandCount": {
+      "additionalProperties": false,
+      "properties": {
+        "score_band": {
+          "minLength": 1,
+          "title": "Score Band",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "score_band",
+        "count"
+      ],
+      "title": "ScoreBandCount",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "filters": {
+      "$ref": "#/$defs/DashboardFilter"
+    },
+    "metric_summaries": {
+      "items": {
+        "$ref": "#/$defs/MetricSummary"
+      },
+      "title": "Metric Summaries",
+      "type": "array"
+    },
+    "quality_metrics": {
+      "$ref": "#/$defs/QualityMetricSet"
+    },
+    "claim_risks": {
+      "items": {
+        "$ref": "#/$defs/ClaimRisk"
+      },
+      "title": "Claim Risks",
+      "type": "array"
+    },
+    "evidence_traces": {
+      "items": {
+        "$ref": "#/$defs/EvidenceTrace"
+      },
+      "title": "Evidence Traces",
+      "type": "array"
+    },
+    "application_history": {
+      "$ref": "#/$defs/ApplicationHistory"
+    },
+    "regression_log_summary": {
+      "$ref": "#/$defs/RegressionLogSummary"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at",
+    "quality_metrics"
+  ],
+  "title": "DashboardSnapshot",
+  "type": "object"
+}

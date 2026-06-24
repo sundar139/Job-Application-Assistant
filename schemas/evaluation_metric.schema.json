@@ -1,0 +1,137 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Id"
+    },
+    "chat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chat Id"
+    },
+    "application_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Application Id"
+    },
+    "stage": {
+      "pattern": "^(document_upload|structured_extraction|fit_analysis|resume_generation|cover_letter_generation|latex_rendering|strategy_generation|networking_generation|user_json_edit|validation_run|full_application_package)$",
+      "title": "Stage",
+      "type": "string"
+    },
+    "metric_name": {
+      "minLength": 1,
+      "title": "Metric Name",
+      "type": "string"
+    },
+    "metric_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metric Value"
+    },
+    "metric_unit": {
+      "minLength": 1,
+      "title": "Metric Unit",
+      "type": "string"
+    },
+    "status": {
+      "pattern": "^(success|warning|failed|blocked|skipped)$",
+      "title": "Status",
+      "type": "string"
+    },
+    "duration_ms": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Ms"
+    },
+    "warning_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Warning Count",
+      "type": "integer"
+    },
+    "unsupported_claim_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Unsupported Claim Count",
+      "type": "integer"
+    },
+    "validation_error_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Validation Error Count",
+      "type": "integer"
+    },
+    "payload_json": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Payload Json"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Created At"
+    }
+  },
+  "required": [
+    "stage",
+    "metric_name",
+    "metric_unit",
+    "status"
+  ],
+  "title": "EvaluationMetric",
+  "type": "object"
+}
