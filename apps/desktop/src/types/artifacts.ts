@@ -20,7 +20,7 @@ export type RenderingArtifact = {
     page_count: number | null;
     compile_success: boolean;
     validation_status: string;
-    warnings: ValidationWarning[];
+    warnings: Array<{ code: string; message: string }>;
     errors: Array<{ code: string; message: string }>;
     created_at: string | null;
   };

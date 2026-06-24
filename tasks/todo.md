@@ -25,7 +25,12 @@ existing backend workflow. Each item is committed independently after its checks
   - [x] Five sections: Saved Memories, Notes, References, Model, PDF
   - [x] useSettings + settingsStore, backend primary with localStorage fallback
   - [x] Save status indicator; restart simulation preserves settings
-- [ ] Artifact panel, JSON editor, validation warnings, PDF preview
+- [x] Artifact panel, JSON editor, validation warnings, PDF preview
+  - [x] ArtifactPanel (right column) with tabs: fit, résumé, cover letter, documents, validation
+  - [x] JsonEditor with syntax validation, dirty state, save-blocked-on-invalid
+  - [x] ValidationWarnings + PdfPreview (handles available + compiler-missing)
+  - [x] Backend GET /api/artifacts/{id}/download (path-safe), useArtifacts + artifactStore
+  - [x] Chat info panel moved into a modal opened by the Info action
 - [ ] Workflow orchestration state machine
 - [ ] E2E + regression coverage
 - [ ] Accessibility, polish, reliability pass

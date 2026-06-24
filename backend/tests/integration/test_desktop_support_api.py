@@ -81,3 +81,8 @@ def test_memories_notes_references_crud(client):
     )
     assert reference.status_code == 201
     assert client.get("/api/references").json()[0]["source_type"] == "github"
+
+
+def test_artifact_download_rejects_invalid_id(client):
+    resp = client.get("/api/artifacts/not-a-real-artifact/download")
+    assert resp.status_code == 404

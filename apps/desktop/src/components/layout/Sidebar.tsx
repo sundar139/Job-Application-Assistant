@@ -1,6 +1,7 @@
 import { useMemo, useState, type MouseEvent } from "react";
 
 import { useChats } from "../../hooks/useChats";
+import { useChatStore } from "../../stores/chatStore";
 import { ChatContextMenu } from "../chat/ChatContextMenu";
 import { ChatList } from "../chat/ChatList";
 import { Button } from "../common/Button";
@@ -27,6 +28,8 @@ export function Sidebar(): JSX.Element {
     removeExistingChat,
     formatTitle,
   } = useChats();
+
+  const setInfoPanelOpen = useChatStore((state) => state.setInfoPanelOpen);
 
   const [context, setContext] = useState<ContextState>(CLOSED_CONTEXT);
 
@@ -68,6 +71,7 @@ export function Sidebar(): JSX.Element {
     if (context.chatId) {
       setSelectedChatId(context.chatId);
     }
+    setInfoPanelOpen(true);
     closeContext();
   };
 

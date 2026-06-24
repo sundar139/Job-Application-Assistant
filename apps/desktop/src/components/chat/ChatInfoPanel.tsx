@@ -27,16 +27,13 @@ export function ChatInfoPanel(): JSX.Element {
   );
 
   return (
-    <aside className="h-full border-l border-surface-border bg-surface-panel p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">Chat Info</h2>
-      <dl className="mt-3 space-y-3 text-sm">
-        {metadata.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-xs uppercase tracking-wide text-slate-400">{label}</dt>
-            <dd className="mt-1 text-slate-100">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </aside>
+    <dl className="space-y-3 text-sm">
+      {metadata.map(([label, value]) => (
+        <div key={label}>
+          <dt className="text-xs uppercase tracking-wide text-slate-400">{label}</dt>
+          <dd className="mt-1 text-slate-100">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
