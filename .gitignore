@@ -19,6 +19,12 @@ venv/
 backend/data/
 backend/.coverage
 coverage.xml
+
+# Local-first runtime data (generated artifacts, storage, SQLite DB).
+# The deterministic fixture corpus under data/eval/ stays tracked.
+/data/generated/
+/data/storage/
+/data/app.db
  
 # Desktop workspace artifacts
 apps/desktop/node_modules/

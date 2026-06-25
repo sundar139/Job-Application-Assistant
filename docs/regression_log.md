@@ -62,3 +62,16 @@
 	A lint script that never executed can hide latent issues; verify the tool actually runs, not just that the script exists.
 - Prevention:
 	Run `npm run lint` as part of every desktop subtask verification, not only typecheck/test/build.
+
+- Mistake:
+	Résumé LaTeX sections were emitted with doubled backslashes (`\\textbf`, `\\begin{itemize}`, `\\item`, `\\end{itemize}`) and literal `\n` sequences, so a real compile failed with `! LaTeX Error: There's no line here to end.`
+- Root cause:
+	`_resume_sections` over-escaped LaTeX control sequences (writing `"\\\\textbf"` for a single `\textbf`) and joined entries with a literal `"\\n"` instead of a newline. The header rendered correctly from the template, and the only check that exercised the section bodies was the real PDF compile test, which was skipped on machines without a LaTeX compiler — so the defect was never caught.
+- Fix:
+	Rewrote `_resume_sections` to emit single-backslash commands and real newlines, and structured each entry so no section begins or ends with an orphan `\\` line break.
+- Regression:
+	Added `tests/regression/test_latex_command_escaping.py`, a compiler-independent guard asserting the rendered résumé `.tex` contains single-backslash commands and none of the doubled `\\textbf`/`\\begin`/`\\item`/`\\end`/`\n` sequences. The real compile test (`tests/integration/test_pdf_compilation.py`) now passes with both résumé and cover letter compiling to exactly one page.
+- Lesson:
+	A test that only asserts an artifact path exists proves nothing about the artifact's correctness; the meaningful check (compilation) was gated behind an optional tool and silently skipped.
+- Prevention:
+	Keep a compiler-independent assertion on generated LaTeX structure so escaping defects fail in CI without requiring a compiler, and treat skipped integration tests as coverage gaps to backstop, not as passing.

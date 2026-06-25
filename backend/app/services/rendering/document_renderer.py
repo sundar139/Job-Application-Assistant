@@ -25,38 +25,38 @@ from app.services.rendering.template_loader import load_template
 def _resume_sections(content: ResumeContent) -> dict[str, str]:
     experience_lines = []
     for role in content.experience:
-        bullets = " ".join(f"\\\\item {escape_latex_text(item)}" for item in role.bullets)
+        bullets = "\n".join(f"\\item {escape_latex_text(item)}" for item in role.bullets)
         experience_lines.append(
-            "\\\\textbf{"
+            "\\textbf{"
             + escape_latex_text(role.title)
             + "}"
             + " at "
             + escape_latex_text(role.company)
             + " ("
             + escape_latex_text(role.dates)
-            + ")\\\\\\n"
-            + "\\\\begin{itemize}"
+            + ")\n"
+            + "\\begin{itemize}\n"
             + bullets
-            + "\\\\end{itemize}"
+            + "\n\\end{itemize}"
         )
 
     project_lines = []
     for project in content.projects:
-        bullets = " ".join(f"\\\\item {escape_latex_text(item)}" for item in project.bullets)
+        bullets = "\n".join(f"\\item {escape_latex_text(item)}" for item in project.bullets)
         project_lines.append(
-            "\\\\textbf{"
+            "\\textbf{"
             + escape_latex_text(project.name)
-            + "}\\\\\\n"
-            + "\\\\begin{itemize}"
+            + "}\n"
+            + "\\begin{itemize}\n"
             + bullets
-            + "\\\\end{itemize}"
+            + "\n\\end{itemize}"
         )
 
     skill_lines = []
     for category, values in content.skills.categories.items():
         if values:
             skill_lines.append(
-                "\\\\textbf{"
+                "\\textbf{"
                 + escape_latex_text(category)
                 + "}: "
                 + escape_latex_text(", ".join(values))
@@ -75,10 +75,10 @@ def _resume_sections(content: ResumeContent) -> dict[str, str]:
 
     return {
         "SUMMARY_SECTION": "",
-        "EXPERIENCE_SECTION": "\\\\n".join(experience_lines),
-        "PROJECTS_SECTION": "\\\\n".join(project_lines),
-        "TECHNICAL_SKILLS_SECTION": "\\\\n".join(skill_lines),
-        "EDUCATION_SECTION": "\\\\n".join(education_lines),
+        "EXPERIENCE_SECTION": "\n\n".join(experience_lines),
+        "PROJECTS_SECTION": "\n\n".join(project_lines),
+        "TECHNICAL_SKILLS_SECTION": "\\\\\n".join(skill_lines),
+        "EDUCATION_SECTION": "\\\\\n".join(education_lines),
     }
 
 
