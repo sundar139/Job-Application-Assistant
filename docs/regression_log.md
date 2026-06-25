@@ -75,3 +75,42 @@
 	A test that only asserts an artifact path exists proves nothing about the artifact's correctness; the meaningful check (compilation) was gated behind an optional tool and silently skipped.
 - Prevention:
 	Keep a compiler-independent assertion on generated LaTeX structure so escaping defects fail in CI without requiring a compiler, and treat skipped integration tests as coverage gaps to backstop, not as passing.
+
+- Mistake:
+	A fresh checkout running `uvicorn app.main:app` crashed on startup with `sqlite3.OperationalError: unable to open database file`.
+- Root cause:
+	The default database URL is `sqlite:///./data/app.db`, but nothing created the `data/` directory and SQLite will not create a missing parent. The test suite masked it: the `db_session` fixture pre-creates the directory and sets `SKIP_STARTUP_DB_INIT=1`, so startup `init_db()` never ran against a missing directory.
+- Fix:
+	`init_db()` now creates the SQLite parent directory and the configured storage directory before `create_all`.
+- Regression:
+	Added `tests/regression/test_init_db_creates_data_dir.py`, which points the database at a non-existent nested directory and asserts `init_db()` creates it without raising.
+- Lesson:
+	Passing tests do not prove the app starts; fixtures that prepare the environment can hide real startup failures that a user would hit immediately.
+- Prevention:
+	Smoke-test the real startup path (launch the server) in addition to the test suite, and have startup create the runtime directories it depends on.
+
+- Mistake:
+	The real desktop workflow (run extraction, then run fit analysis) returned a 500 from `/chats/{id}/fit-analysis` with `ValidationError: ... for MatchedItem`.
+- Root cause:
+	`_experience_dimension` built `MatchedItem(item=role.title, evidence=role.evidence)`, passing `ExperienceRoleExtraction.evidence` (a list of `EvidenceItem`) where `MatchedItem.evidence` expects a list of `MatchEvidence`. This only succeeds when the evidence list is empty. The backend fit tests used curated fixtures whose experience evidence was empty, and the desktop E2E suite uses a mocked backend, so neither layer exercised real extraction output — even though the renderer posts the extraction result straight to fit analysis.
+- Fix:
+	Added `_match_evidence_from_items` to convert `EvidenceItem` into `MatchEvidence` (mapping `evidence_text` to `source_value`, `extracted_value` to `matched_value`, and carrying the source identifiers), and used it when constructing the experience dimension's matched items.
+- Regression:
+	Added `tests/integration/test_extraction_to_fit_workflow.py`, which uploads the sample documents, runs extraction, and posts the extraction output to fit analysis (the exact contract the renderer uses), asserting a 200 and converted match evidence.
+- Lesson:
+	Curated fixtures that differ in shape from real pipeline output can hide contract mismatches between stages; mocked E2E plus fixture-based unit tests left the actual extraction-to-fit boundary untested.
+- Prevention:
+	Cover stage-to-stage data contracts with at least one test that feeds real upstream output downstream, and run the live workflow against the server during smoke testing.
+
+- Mistake:
+	The `artifactPanel` E2E test "blocks saving invalid JSON" failed intermittently with `strict mode violation: getByRole('alert') resolved to 2 elements`, depending on whether a real backend was running.
+- Root cause:
+	`useBackendStatus` polls `/health`, and `installBackendMock` only intercepted `/api/*`, so the health poll made a real cross-origin call to the configured backend URL. Its success/timing varied with whether a backend was actually listening, intermittently rendering the `AppShell` offline banner (a second `role="alert"`).
+- Fix:
+	`installBackendMock` now also intercepts `/health` and returns a healthy response, keeping the backend-status banner deterministic and the E2E suite hermetic.
+- Regression:
+	Re-ran the E2E suite repeatedly with the real backend both running and stopped; the previously intermittent test now passes deterministically (25/25).
+- Lesson:
+	An E2E suite labelled "mocked backend" is only hermetic if every endpoint the renderer calls is intercepted; an unmocked `/health` leaked real environment state into the tests.
+- Prevention:
+	Intercept all renderer-initiated endpoints (including health/status polls) in the E2E mock so results never depend on whether a real backend is running.

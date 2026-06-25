@@ -12,6 +12,7 @@ from app.models.fit import (
 from app.models.jd import JDExtraction
 from app.models.profile import ProfileExtraction
 from app.models.project import ProjectExtraction
+from app.models.structured_common import EvidenceItem
 from app.services.scoring.project_relevance import score_project_relevance
 from app.services.scoring.skill_matcher import match_jd_skills_and_tools
 from app.services.scoring.text_matcher import terms_match
@@ -28,6 +29,27 @@ DIMENSION_WEIGHTS = {
 
 def _clamp(value: float) -> float:
     return max(0.0, min(100.0, value))
+
+
+def _match_evidence_from_items(items: list[EvidenceItem]) -> list[MatchEvidence]:
+    """Convert structured extraction evidence into fit-report match evidence.
+
+    ``ExperienceRoleExtraction.evidence`` holds ``EvidenceItem`` objects, but
+    ``MatchedItem`` expects ``MatchEvidence``. Passing the former directly (only
+    safe when the list is empty) raises a validation error on real extraction
+    output, so the two shapes must be mapped explicitly.
+    """
+    return [
+        MatchEvidence(
+            field_name=item.field_name,
+            source_value=item.evidence_text,
+            matched_value=item.extracted_value,
+            source_kind=item.source_kind,
+            source_document_id=item.source_document_id,
+            source_filename=item.source_filename,
+        )
+        for item in items
+    ]
 
 
 def _weighted(raw: float, weight: float) -> float:
@@ -147,7 +169,10 @@ def _experience_dimension(
         weight=DIMENSION_WEIGHTS["Experience and seniority alignment"],
         raw_score=round(raw, 2),
         weighted_score=_weighted(raw, DIMENSION_WEIGHTS["Experience and seniority alignment"]),
-        matched_items=[MatchedItem(item=role.title, evidence=role.evidence) for role in experience],
+        matched_items=[
+            MatchedItem(item=role.title, evidence=_match_evidence_from_items(role.evidence))
+            for role in experience
+        ],
         missing_items=[],
         explanation="Deterministic role-count and seniority requirement alignment.",
     )

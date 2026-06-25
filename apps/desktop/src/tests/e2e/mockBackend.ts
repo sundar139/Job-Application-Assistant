@@ -349,6 +349,12 @@ export async function installBackendMock(page: Page, options: MockOptions = {}):
     },
   });
 
+  // Intercept the health poll so the backend-status banner stays deterministic.
+  // Without this, useBackendStatus makes a real cross-origin call to the
+  // configured backend URL, and a transient "offline" banner (role="alert")
+  // can appear depending on whether a real backend happens to be running.
+  await page.route(/\/health$/, (route) => json(route, { status: "ok", service: "mock" }));
+
   await page.route(/\/api\/.*/, async (route) => {
     const request = route.request();
     const method = request.method();
