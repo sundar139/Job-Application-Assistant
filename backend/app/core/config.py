@@ -8,6 +8,12 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./data/app.db"
     storage_dir: str = "./data/storage"
 
+    # Origins allowed to call the API from the desktop renderer (Vite dev server).
+    cors_allow_origins: list[str] = [
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+    ]
+
     ollama_base_url: str = "http://localhost:11434"
     ollama_jd_model: str = "qwen3:8b"
     ollama_fit_model: str = "deepseek-r1:8b"

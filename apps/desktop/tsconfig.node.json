@@ -9,7 +9,8 @@
     "target": "ES2022",
     "strict": true,
     "outDir": "dist-electron",
+    "rootDir": "electron",
     "types": ["node"]
   },
-  "include": ["electron/main.ts", "electron/ipc.ts", "vite.config.ts"]
+  "include": ["electron/main.ts", "electron/ipc.ts", "electron/preload.ts"]
 }

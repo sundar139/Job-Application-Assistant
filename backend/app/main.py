@@ -2,6 +2,7 @@ import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes.chats import router as chats_router
 from app.api.routes.cover_letter import router as cover_letter_router
@@ -17,6 +18,7 @@ from app.api.routes.rendering import router as rendering_router
 from app.api.routes.resume import router as resume_router
 from app.api.routes.settings import router as settings_router
 from app.api.routes.strategy import router as strategy_router
+from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.db.init_db import init_db
 
@@ -30,6 +32,13 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Job Application Assistant Backend", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_settings().cors_allow_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(health_router)
 app.include_router(chats_router)
