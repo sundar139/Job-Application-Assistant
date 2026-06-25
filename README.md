@@ -50,9 +50,13 @@ actions, file upload, the extraction → fit → résumé → cover letter → r
 with low-fit blocking, a JSON artifact editor with validation, a PDF preview, and
 persistent settings. All model work runs through the backend.
 
+Requires `node >= 20` and `npm >= 10` (enforced via `engines`). Verified on
+**Node v24.16.0 / npm 11.13.0**; the Node 20 and 22 LTS lines also work.
+
 ```powershell
 cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\apps\desktop"
 npm install
+npm run doctor       # verify Node/npm + Electron install health (run before dev)
 npm run dev          # Vite + Electron desktop app
 npm run build
 npm run test
@@ -63,6 +67,12 @@ The renderer reads the backend URL from `VITE_BACKEND_URL` (set in
 `apps/desktop/.env`, default `http://127.0.0.1:8000`). See `docs/desktop_app.md` and
 `docs/user_guide.md` for full details, including behavior when no LaTeX compiler is
 installed.
+
+If `npm run dev` reports *"Electron failed to install correctly"*, run
+`npm run repair:electron` then `npm run doctor`. Node 24 exposed an Electron
+extraction issue in this environment; the repair script fixes it from the local
+download cache (node_modules only), or install under a Node 20/22 LTS. See the
+Troubleshooting section in `docs/desktop_app.md`.
 
 ## Backend Quick Start (Windows PowerShell)
 ```powershell

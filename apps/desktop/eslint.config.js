@@ -35,4 +35,15 @@ export default [
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
+  {
+    // Node tooling scripts and their tests (reproducibility checks).
+    files: ["scripts/**/*.mjs", "src/tests/unit/**/*.test.mjs"],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: "module",
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
 ];

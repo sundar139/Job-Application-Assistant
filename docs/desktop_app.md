@@ -7,10 +7,15 @@ renderer.
 
 ## Prerequisites
 
-- Node.js LTS and npm. If they are missing, install with:
+- Node.js and npm. The app requires `node >= 20` and `npm >= 10` (enforced via the
+  `engines` field). It was verified on **Node v24.16.0 / npm 11.13.0**, and also runs
+  on the Node 20 and 22 LTS lines. If Node is missing, install with:
   ```powershell
   winget install OpenJS.NodeJS.LTS
   ```
+  > Note: Node 24 exposed an Electron extraction issue in this environment (the
+  > electron postinstall can silently fail to unpack the binary). The `doctor` and
+  > `repair:electron` scripts below handle it — see **Troubleshooting** at the end.
 - The backend running locally (see the root `README.md` and `docs/backend_setup.md`).
 
 ## Setup and commands (Windows PowerShell)
@@ -18,6 +23,7 @@ renderer.
 ```powershell
 cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\apps\desktop"
 npm install
+npm run doctor       # verify Node/npm + Electron install health (run this first)
 npm run dev          # Vite + Electron desktop app
 npm run build        # typecheck + production bundle
 npm run test         # Vitest unit/component tests
@@ -25,6 +31,11 @@ npm run test:e2e     # Playwright end-to-end (renderer + mocked backend)
 npm run lint         # ESLint
 npm run typecheck    # TypeScript, no emit
 ```
+
+`npm install` runs `npm run doctor --postinstall` automatically; it prints a clear
+warning (but never fails the install) if the Electron binary did not unpack. Run
+`npm run doctor` before `npm run dev` to gate on a healthy Electron install — it exits
+non-zero when the binary is missing or unrunnable.
 
 `npm run dev:web` starts the renderer in a browser only (no Electron), bound to
 `127.0.0.1:5173`. It is used by the Playwright suite and is handy for quick UI work.
@@ -194,6 +205,35 @@ The app follows secure Electron practices: `contextIsolation: true`,
 `nodeIntegration: false`, a preload bridge only, no remote module, and no arbitrary
 shell execution from the renderer. The PDF download endpoint refuses unknown artifact
 ids and any path outside the data directory.
+
+## Troubleshooting
+
+### "Electron failed to install correctly, please delete node_modules/electron…"
+
+This means the Electron binary did not unpack during `npm install`. On Node 24 the
+electron postinstall can silently no-op (the bundled `extract-zip` fails to settle),
+leaving `node_modules/electron/dist` without `electron.exe`, so `npm run dev` exits
+with code 1.
+
+Fix it without a full reinstall:
+
+```powershell
+cd "C:\Users\rohit\Documents\Personal Projects\Job Application Assistant\apps\desktop"
+npm run repair:electron   # rebuilds, then extracts the cached download if needed
+npm run doctor            # confirm: "OK: Electron is installed correctly and runnable."
+```
+
+`npm run repair:electron` only touches `node_modules` (never source, never committed):
+it runs `npm rebuild electron`, and if the binary is still missing it extracts the
+already-downloaded Electron zip from the local `@electron/get` cache.
+
+If automatic repair cannot help (no cached download, or a non-Windows platform):
+
+1. Delete `node_modules/electron`.
+2. Delete `node_modules/.cache/electron` if present.
+3. Run `npm install`.
+4. If a fresh install on **Node 24** keeps producing a broken binary, install under a
+   **Node 20 or 22 LTS** (where the extraction works), then run `npm run doctor`.
 
 ## Not complete yet
 

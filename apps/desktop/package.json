@@ -12,7 +12,14 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "doctor": "node scripts/electron-doctor.mjs",
+    "repair:electron": "node scripts/electron-repair.mjs",
+    "postinstall": "node scripts/electron-doctor.mjs --postinstall"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
   },
   "dependencies": {
     "react": "^18.3.1",
